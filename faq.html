@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1E2E">
+<meta name="description" content="الأسئلة الشائعة عن الحجز والدفع والإلغاء وأوقات الدخول في فندق Queen." data-i18n-content="faq-meta-description">
+<title data-i18n="faq-document-title">الأسئلة الشائعة | Queen Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ==========================================================================
+   Queen Hotel — faq.html  (الأكورديون)
+   نفس نظام البطاقات الفاتحة المستخدم في السياسات والمرافق؛ الظل والحدود من style.css.
+   ========================================================================== */
+.faq-list{width:min(820px,calc(100% - 48px));margin:0 auto 28px;display:grid;gap:12px}
+.faq-item h2{margin:0;font:inherit}
+.faq-q{
+  width:100%;min-height:60px;display:flex;align-items:center;gap:14px;
+  padding:14px 20px;background:none;border:0;color:var(--navy);
+  font:700 clamp(1.02rem,2.1vw,1.15rem)/1.6 var(--body);text-align:start;cursor:pointer;transition:color .2s;
+}
+.faq-q:hover{color:var(--saildeep)}
+.faq-q:focus-visible{outline:2px solid var(--sail);outline-offset:-2px;border-radius:12px}
+
+/* أيقونة السؤال */
+.faq-ico{
+  flex:none;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(196,99,58,.09);color:var(--saildeep);transition:background-color .25s,color .25s;
+}
+.faq-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.faq-item.open .faq-ico,.faq-item:hover .faq-ico{background:var(--saildeep);color:#fff}
+
+/* علامة + / − */
+.faq-icon{
+  flex:none;width:28px;height:28px;margin-inline-start:auto;border:1px solid rgba(15,30,46,.3);color:var(--navy);
+  border-radius:50%;position:relative;transition:background .25s,border-color .25s,color .25s;
+}
+.faq-icon:before,.faq-icon:after{
+  content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;
+  transform:translate(-50%,-50%);transition:transform .35s;
+}
+.faq-icon:after{transform:translate(-50%,-50%) rotate(90deg)}
+.faq-item.open{border-color:rgba(196,99,58,.4)}
+.faq-item.open .faq-icon{background:var(--sail);border-color:var(--sail);color:#fff}
+.faq-item.open .faq-icon:after{transform:translate(-50%,-50%) rotate(0deg)}
+
+/* اللوحة المنسدلة */
+.faq-panel{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s ease,visibility 0s .35s}
+.faq-item.open .faq-panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .35s ease}
+.faq-panel>div{overflow:hidden}
+.faq-panel p{padding:0 20px 20px;padding-inline-start:72px;color:#475569;line-height:2;max-width:64ch}
+.faq-panel p a{color:var(--saildeep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;transition:color .2s}
+.faq-panel p a:hover{color:var(--navy)}
+
+@media(max-width:768px){
+  .faq-list{width:calc(100% - 32px);gap:10px}
+  .faq-q{padding:12px 14px;gap:11px}
+  .faq-ico{width:34px;height:34px}
+  .faq-panel p{padding:0 15px 18px;line-height:1.95}
+  .faq-panel p a{padding-block:4px}
+}
+</style>
+</head>
+<body>
+
+<!-- الهيدر والفوتر مشتركان: layout.js يضيفهما (يجب أن يكون السكربت بدون defer) -->
+<script src="layout.js?v=3" data-part="header"></script>
+
+<main id="main">
+<section class="page-head" aria-labelledby="pageTitle">
+  <div class="hero-lattice" aria-hidden="true"></div>
+  <div class="eyebrow">FAQ</div>
+  <h1 id="pageTitle" data-i18n="faq-title">الأسئلة الشائعة</h1>
+  <p data-i18n="faq-intro">إجابات سريعة عن الحجز والدفع والإلغاء وأوقات الدخول.</p>
+  <div class="page-head-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13L4 14zM13 6l7 8-7 2zM3 18h18l-3 3H6z"/></svg></div>
+</section>
+
+<div class="faq-list reveal">
+   <div class="faq-item open">
+    <h2><button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1" id="faq-q1"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i18n="faq-q1">كيف يمكنني الحجز؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p data-i18n-html="faq-a1">يمكنكم الحجز مباشرة من صفحة <a href="rooms-halls.html">الغرف والقاعات</a>، باختيار النوع والتاريخ ثم إتمام الدفع أو تأكيد الحجز حسب نوع الوحدة.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2" id="faq-q2"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i18n="faq-q2">ما طرق الدفع المتاحة؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p data-i18n="faq-a2">ندعم الدفع عبر فيزا وبنكك وفوري، إضافة لخيار الدفع عند الوصول للفندق.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3" id="faq-q3"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span><span data-i18n="faq-q3">ما سياسة الإلغاء؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p data-i18n-html="faq-a3">الإلغاء مجاني حتى 48 ساعة قبل موعد الوصول، وبعدها تُحتسب قيمة الليلة الأولى. اطلعوا على <a href="policies.html#pol-cancel">السياسات كاملة</a> للتفاصيل.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4" id="faq-q4"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span data-i18n="faq-q8">كيف ألغي حجزي أو أعدّله؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p data-i18n-html="faq-a8">تواصلوا مع الفندق عبر <a data-contact="tel" href="#">الهاتف</a> أو <a data-contact="wa" href="#">واتساب</a> أو <a data-contact="mail" href="#">البريد الإلكتروني</a> مع ذكر الرقم المرجعي الذي وصلكم عند الحجز. ويكون الإلغاء مجانياً قبل 48 ساعة على الأقل من موعد الوصول.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a5" id="faq-q5"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span data-i18n="faq-q4">متى يمكنني تسجيل الدخول والمغادرة؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p data-i18n="faq-a4">تسجيل الدخول من الساعة 2:00 ظهراً، والمغادرة حتى الساعة 12:00 ظهراً.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6" id="faq-q6"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.8-2 3-2s2.4.5 3 2M15 10h3M15 14h3"/></svg></span><span data-i18n="faq-q9">ما الوثائق المطلوبة عند الوصول؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p data-i18n-html="faq-a9">يُرجى إحضار بطاقة هوية وطنية أو جواز سفر ساري المفعول لجميع النزلاء عند تسجيل الدخول. التفاصيل في <a href="policies.html#pol-checkin">السياسات</a>.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a7" id="faq-q7"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.3 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/></svg></span><span data-i18n="faq-q10">هل يُسمح بالأطفال؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a7" role="region" aria-labelledby="faq-q7"><div><p data-i18n-html="faq-a10">نعم، نرحب بالأطفال من جميع الأعمار، وإقامة طفل واحد دون سن 6 سنوات مجانية عند استخدام الأسرّة المتوفرة في الغرفة. التفاصيل في <a href="policies.html#pol-kids">السياسات</a>.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a8" id="faq-q8"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span data-i18n="faq-q5">هل يمكن حجز قاعة الاجتماعات أو الحفلات؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a8" role="region" aria-labelledby="faq-q8"><div><p data-i18n="faq-a5">نعم، عبر طلب حجز أولي من الموقع، وسيتواصل معكم الفندق خلال 24 ساعة لتأكيد التفاصيل.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a9" id="faq-q9"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 16l9-3V6a1.5 1.5 0 0 1 3 0v7l8 3v2l-8-1.5V20l2 1.5V23l-3.5-1L10 23v-1.5l2-1.5v-4.5L2 18z"/></svg></span><span data-i18n="faq-q6">هل تتوفر خدمة النقل من المطار؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a9" role="region" aria-labelledby="faq-q9"><div><p data-i18n-html="faq-a6">لا تتوفر حالياً خدمة نقل خاصة بالفندق، لكنه يقع على بُعد نحو 20 دقيقة من المطار. يمكنكم الاستفسار عن أنسب وسيلة للوصول عبر <a href="#siteFooter">وسائل التواصل</a>.</p></div></div>
+   </div>
+   <div class="faq-item">
+    <h2><button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a10" id="faq-q10"><span class="faq-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></svg></span><span data-i18n="faq-q7">كيف أتقدم لوظيفة في الفندق؟</span><span class="faq-icon" aria-hidden="true"></span></button></h2>
+    <div class="faq-panel" id="faq-a10" role="region" aria-labelledby="faq-q10"><div><p data-i18n-html="faq-a7">عبر صفحة <a href="careers.html">التوظيف</a>، بتعبئة النموذج البسيط وإرفاق سيرتكم الذاتية.</p></div></div>
+   </div>
+</div>
+
+<aside class="help-card reveal" aria-labelledby="helpTitle">
+  <div>
+    <h2 id="helpTitle" data-i18n="faq-help-title">لم تجد إجابة سؤالك؟</h2>
+    <p data-i18n="faq-help-text">تواصلوا معنا وسنساعدكم.</p>
+  </div>
+  <div class="help-actions">
+    <a class="btn" href="rooms-halls.html" data-i18n="faq-help-book">تصفّح الغرف والقاعات</a>
+    <a class="btn ghost" data-contact="wa" href="#" data-i18n="faq-help-wa">واتساب</a>
+    <a class="btn ghost" data-contact="tel" href="#" data-i18n="faq-help-call">اتصال</a>
+  </div>
+</aside>
+
+</main>
+
+<script src="layout.js?v=3" data-part="footer"></script>
+<script src="main.js?v=3" defer></script>
+
+<script>
+/* الأكورديون: النقر على السؤال يفتح الجواب تحته بدون صفحة جديدة */
+document.querySelectorAll('.faq-q').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        var open = !item.classList.contains('open');
+        item.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+});
+</script>
+</body>
+</html>

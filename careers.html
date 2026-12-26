@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1E2E">
+<meta name="description" content="انضم إلى فريق فندق Queen في بورتسودان: أرسل سيرتك الذاتية وسنتواصل معك عند توفر فرصة مناسبة." data-i18n-content="job-meta-description">
+<title data-i18n="job-document-title">التوظيف | Queen Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ==========================================================================
+   Queen Hotel — careers.html (التوظيف)
+   نفس رأس الصفحات الداخلية ونظام البطاقات الفاتحة (السياسات والمرافق)، بلا حركات درامية.
+   الهيدر والفوتر من الموقع (layout.js).
+   ========================================================================== */
+
+.cwrap{
+  --navy:#0F1E2E;--pearl:#E8E4DC;--paper:#FBFAF8;--shell:#7A8B99;--shell-dk:#52626F;
+  --sail:#C4633A;--sail-deep:#AE5230;--reef:#4A6B5C;--err:#A63A2B;--line:rgba(15,30,46,.14);
+  width:min(1040px,calc(100% - 48px));margin-inline:auto;padding:6px 0 84px;
+}
+.cwrap [hidden]{display:none!important}
+.cwrap :focus-visible{outline:3px solid var(--sail);outline-offset:2px}
+.demo{margin:0 0 20px;padding:10px 16px;border-radius:10px;border-inline-start:4px solid var(--sail);background:rgba(196,99,58,.14);color:var(--pearl);font-size:.92rem}
+
+.clayout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.ccard{
+  position:relative;color:var(--navy);padding:clamp(20px,3vw,32px);
+  background:var(--qh-card-bg);border:1px solid var(--qh-card-border);
+  border-radius:var(--qh-card-radius);box-shadow:var(--qh-card-shadow);
+}
+.ccard h2{margin:0 0 16px;color:var(--navy);font:700 1.5rem/1.3 var(--display)}
+.csub{margin:-8px 0 18px;color:var(--shell-dk);font-size:.95rem}
+
+/* حقول */
+.f{display:grid;gap:4px;align-content:start;margin-bottom:16px}
+.f>label,.f .lbl{font-weight:500;font-size:.92rem}
+.f small{color:var(--shell-dk);font-weight:400}
+.f input[type="text"],.f input[type="email"],.f select{
+  width:100%;min-height:46px;padding:9px 12px;border:1px solid var(--shell);border-radius:8px;
+  background:#fff;color:var(--navy);font:inherit;
+}
+html[dir="rtl"] .f input[type="email"]{text-align:right}
+.f input::placeholder{color:#8794a0}
+.f input:focus,.f select:focus{outline:none;border-color:var(--sail);box-shadow:0 0 0 3px rgba(196,99,58,.3)}
+.f.bad input,.f.bad .drop{border-color:var(--err)}
+.msg-err{color:var(--err);font-size:.85rem}
+.msg-err:empty{display:none}
+
+/* منطقة رفع السيرة الذاتية */
+.drop{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;background:#fff;
+  border:1px dashed var(--shell);border-radius:10px;transition:border-color .2s,background-color .2s;
+}
+.drop.is-drag{border-color:var(--sail);background:rgba(196,99,58,.06)}
+.drop.has-file{border:1px solid var(--reef);background:rgba(74,107,92,.08)}
+.drop-ico{flex:none;color:var(--shell-dk);display:grid}
+.drop-ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.drop-main{min-width:0;flex:1}
+.drop-title{display:block;font-weight:500;overflow-wrap:anywhere}
+.drop-hint{display:block;color:var(--shell-dk);font-size:.85rem}
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.drop-btn,.drop-remove{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;
+  border:0;border-radius:7px;background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--shell-dk);
+  font:700 .92rem 'Tajawal',sans-serif;cursor:pointer;transition:background-color .2s;
+}
+.drop-btn:hover,.drop-remove:hover{background:rgba(15,30,46,.06)}
+.file-input:focus-visible+.drop-btn{outline:3px solid var(--sail);outline-offset:2px}
+.drop-remove{display:none}
+.drop.has-file .drop-remove{display:inline-flex}
+.drop.has-file .drop-btn{display:none}
+
+/* أزرار */
+.consent{margin:2px 0 0;color:var(--shell-dk);font-size:.85rem}
+.actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.bbtn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 26px;
+  border:0;border-radius:7px;background:var(--sail-deep);color:#fff;font:700 1rem 'Tajawal',sans-serif;
+  text-decoration:none;cursor:pointer;transition:background-color .2s;
+}
+.bbtn:hover{background:var(--sail)}
+.bbtn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--shell-dk)}
+.bbtn.ghost:hover{background:rgba(15,30,46,.06)}
+.bbtn[disabled]{opacity:.5;cursor:not-allowed}
+.bbtn.is-sending::after{
+  content:"";width:16px;height:16px;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;
+  border-radius:50%;animation:cSpin .7s linear infinite;
+}
+@keyframes cSpin{to{transform:rotate(360deg)}}
+.status{margin-top:14px;font-size:.92rem;color:var(--shell-dk)}
+.status.is-error{padding:10px 14px;border:1px solid var(--err);border-radius:8px;background:#fff;color:var(--err);font-weight:500}
+.status:empty{margin:0}
+.hp{position:absolute;inset-inline-start:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+
+/* بطاقة الخطوات */
+.csum h2{font-size:1.3rem}
+.hs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:14px}
+.hs li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.dot{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--pearl);font-weight:700}
+.note{margin:0;padding:10px 14px;border-radius:8px;border-inline-start:4px solid var(--reef);background:rgba(74,107,92,.12);font-size:.92rem}
+
+/* مجالات العمل */
+.areas{margin-top:34px;text-align:center}
+.areas h2{margin:0 0 14px;color:var(--pearl);font:700 1.4rem/1.4 var(--display)}
+.area-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;list-style:none;margin:0;padding:0}
+.area-chips li{padding:8px 18px;border:1px solid rgba(232,228,220,.28);border-radius:999px;background:rgba(255,255,255,.04);color:var(--pearl);font-size:.92rem}
+
+/* التأكيد */
+.done{text-align:center;padding-block:10px}
+.tick{width:64px;height:64px;margin:0 auto 14px;display:grid;place-items:center;border-radius:50%;background:var(--reef);color:#fff}
+.tick svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.done h2{outline:none}
+.done p{margin:0 auto 6px;max-width:40ch;color:var(--shell-dk)}
+.done .actions{justify-content:center}
+
+@media(max-width:900px){.clayout{grid-template-columns:1fr}}
+@media(max-width:768px){.cwrap{width:calc(100% - 32px);padding-bottom:60px}}
+@media(max-width:600px){
+  .bbtn{width:100%}
+  .drop{flex-wrap:wrap}
+  .drop-main{flex:1 1 160px}
+  .drop-btn,.drop-remove{flex:1 1 100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.bbtn.is-sending::after{animation-duration:1.6s}}
+</style>
+</head>
+<body>
+
+<script src="layout.js?v=3" data-part="header"></script>
+
+<main id="main">
+  <section class="page-head" aria-labelledby="pageTitle">
+    <div class="hero-lattice" aria-hidden="true"></div>
+    <div class="eyebrow" data-i18n="job-eyebrow">CAREERS</div>
+    <h1 id="pageTitle" data-i18n="job-title">التوظيف</h1>
+    <p data-i18n="job-intro">نحن دائماً في بحث عن كفاءات تنضم لفريق فندق Queen. إن كنتم مهتمين بالانضمام إلينا، يسعدنا استلام سيرتكم الذاتية، وسنتواصل معكم عند توفر فرصة مناسبة.</p>
+    <div class="page-head-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13L4 14zM13 6l7 8-7 2zM3 18h18l-3 3H6z"/></svg></div>
+  </section>
+
+  <div class="cwrap">
+    <p class="demo" id="demoNote" data-i18n="job-demo" hidden>نسخة تجريبية: لا يتم إرسال طلبك فعلياً في الوقت الحالي.</p>
+
+    <div class="clayout">
+      <section class="ccard" aria-labelledby="jobFormTitle">
+        <form id="jobForm" novalidate>
+          <h2 id="jobFormTitle" data-i18n="job-form-title">قدّم سيرتك الذاتية</h2>
+          <p class="csub" data-i18n="job-form-sub">نموذج بسيط، وتصل سيرتك إلى إدارة الفندق.</p>
+
+          <div class="f" id="fName">
+            <label for="jobName" data-i18n="job-name">الاسم الكامل</label>
+            <input id="jobName" name="full_name" type="text" autocomplete="name" maxlength="100" required aria-describedby="errName">
+            <p class="msg-err" id="errName" role="alert"></p>
+          </div>
+
+          <div class="f" id="fEmail">
+            <label for="jobEmail" data-i18n="job-email">البريد الإلكتروني</label>
+            <input id="jobEmail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" maxlength="120" placeholder="name@example.com" required aria-describedby="errEmail">
+            <p class="msg-err" id="errEmail" role="alert"></p>
+          </div>
+
+          <div class="f" id="fArea">
+            <label for="jobArea"><span data-i18n="job-area">المجال المهتم به</span> <small data-i18n="job-optional">(اختياري)</small></label>
+            <select id="jobArea" name="area">
+              <option value="" data-i18n="job-area-any">أي مجال</option>
+              <option value="reception" data-i18n="job-area-1">الاستقبال والضيافة</option>
+              <option value="restaurant" data-i18n="job-area-2">المطعم والمقهى</option>
+              <option value="housekeeping" data-i18n="job-area-3">التدبير الفندقي والنظافة</option>
+              <option value="maintenance" data-i18n="job-area-4">الصيانة</option>
+              <option value="security" data-i18n="job-area-5">الأمن والحراسة</option>
+            </select>
+          </div>
+
+          <div class="f" id="fCv">
+            <span class="lbl" id="cvLabel" data-i18n="job-cv">السيرة الذاتية</span>
+            <div class="drop" id="drop">
+              <div class="drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></svg></div>
+              <div class="drop-main">
+                <span class="drop-title" id="dropTitle" data-i18n="job-drop-title">اختر ملف سيرتك الذاتية</span>
+                <span class="drop-hint" id="dropHint" data-i18n="job-drop-hint">PDF أو Word، بحد أقصى 5 ميجابايت</span>
+              </div>
+              <input class="file-input" id="jobCv" name="cv_file" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="cvLabel" aria-describedby="dropHint errCv">
+              <label class="drop-btn" for="jobCv" data-i18n="job-choose">اختيار ملف</label>
+              <button class="drop-remove" id="dropRemove" type="button" data-i18n="job-remove">إزالة</button>
+            </div>
+            <p class="msg-err" id="errCv" role="alert"></p>
+          </div>
+
+          <!-- حقل فخ للروبوتات: يبقى فارغاً عند الأشخاص الحقيقيين -->
+          <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+          <p class="consent" data-i18n="job-consent">بإرسال طلبك فأنت توافق على استخدام بياناتك لأغراض التوظيف فقط.</p>
+          <div class="actions">
+            <button class="bbtn" id="jobSubmit" type="submit"><span data-i18n="job-submit">إرسال الطلب</span></button>
+          </div>
+          <p class="status" id="jobStatus" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="done" id="jobDone" hidden>
+          <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h2 id="jobDoneTitle" tabindex="-1" data-i18n="job-done-title">تم استلام طلبك</h2>
+          <p data-i18n="job-done-text">شكراً لاهتمامك بالانضمام إلى فريق فندق Queen. سنتواصل معك عند توفر فرصة مناسبة.</p>
+          <div class="actions">
+            <a class="bbtn" href="index.html" data-i18n="job-home">العودة للرئيسية</a>
+            <button class="bbtn ghost" id="jobAgain" type="button" data-i18n="job-again">إرسال طلب آخر</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ccard csum" aria-labelledby="jobStepsTitle">
+        <h2 id="jobStepsTitle" data-i18n="job-steps-title">كيف يتم التقديم؟</h2>
+        <ol class="hs">
+          <li><span class="dot" aria-hidden="true">1</span><span data-i18n="job-step-1">اكتب اسمك الكامل وبريدك الإلكتروني.</span></li>
+          <li><span class="dot" aria-hidden="true">2</span><span data-i18n="job-step-2">أرفق سيرتك الذاتية بصيغة PDF أو Word.</span></li>
+          <li><span class="dot" aria-hidden="true">3</span><span data-i18n="job-step-3">نتواصل معك عبر بريدك عند توفر فرصة مناسبة.</span></li>
+        </ol>
+        <p class="note" data-i18n="job-note">تأكد من صحة بريدك الإلكتروني، فهو وسيلة التواصل الوحيدة معك.</p>
+      </aside>
+    </div>
+
+    <section class="areas" aria-labelledby="areasTitle">
+      <h2 id="areasTitle" data-i18n="job-areas-title">مجالات العمل في الفندق</h2>
+      <ul class="area-chips">
+        <li data-i18n="job-area-1">الاستقبال والضيافة</li>
+        <li data-i18n="job-area-2">المطعم والمقهى</li>
+        <li data-i18n="job-area-3">التدبير الفندقي والنظافة</li>
+        <li data-i18n="job-area-4">الصيانة</li>
+        <li data-i18n="job-area-5">الأمن والحراسة</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script src="layout.js?v=3" data-part="footer"></script>
+<script src="main.js?v=3" defer></script>
+
+<script>
+/* ===== نموذج التوظيف =====
+   CONFIG.demo = true  → وضع تجريبي: يعرض النجاح دون إرسال فعلي (للعرض أمام المشرف).
+   عند ربط الخادم: اجعلها false وضع رابط الاستقبال في endpoint.
+   الحقول بنفس أسماء جدول Job Applications: full_name · email · cv_file. */
+(function () {
+    var CONFIG = {
+        demo: true,
+        endpoint: '/api/applications',
+        maxBytes: 5 * 1024 * 1024,
+        exts: ['pdf', 'doc', 'docx'],
+        timeoutMs: 20000
+    };
+
+    var MSG = {
+        ar: {
+            nameReq: 'الرجاء إدخال اسمك الكامل.',
+            nameShort: 'اكتب اسمك الكامل (حرفان على الأقل).',
+            emailReq: 'الرجاء إدخال بريدك الإلكتروني.',
+            emailBad: 'صيغة البريد الإلكتروني غير صحيحة.',
+            fileReq: 'الرجاء إرفاق سيرتك الذاتية.',
+            fileType: 'الصيغة غير مدعومة. أرفق ملف PDF أو Word.',
+            fileBig: 'حجم الملف أكبر من 5 ميجابايت.',
+            fileEmpty: 'الملف فارغ، اختر ملفاً آخر.',
+            sending: 'جارٍ إرسال طلبك...',
+            fail: 'تعذّر الإرسال. تحقق من الاتصال وحاول مرة أخرى، أو تواصل معنا عبر بيانات التواصل أسفل الصفحة.',
+            choose: 'اختر ملف سيرتك الذاتية',
+            kb: 'ك.ب', mb: 'م.ب'
+        },
+        en: {
+            nameReq: 'Please enter your full name.',
+            nameShort: 'Enter your full name (at least 2 characters).',
+            emailReq: 'Please enter your email address.',
+            emailBad: 'The email address format is not valid.',
+            fileReq: 'Please attach your CV.',
+            fileType: 'Unsupported format. Attach a PDF or Word file.',
+            fileBig: 'The file is larger than 5 MB.',
+            fileEmpty: 'The file is empty, please choose another one.',
+            sending: 'Sending your application...',
+            fail: 'Could not send. Check your connection and try again, or contact us using the details at the bottom of the page.',
+            choose: 'Choose your CV file',
+            kb: 'KB', mb: 'MB'
+        }
+    };
+    function lang() { return document.documentElement.lang === 'en' ? 'en' : 'ar'; }
+    function t(k) { return MSG[lang()][k]; }
+
+    var form = document.getElementById('jobForm');
+    var done = document.getElementById('jobDone');
+    var nameIn = document.getElementById('jobName');
+    var emailIn = document.getElementById('jobEmail');
+    var cvIn = document.getElementById('jobCv');
+    var drop = document.getElementById('drop');
+    var dropTitle = document.getElementById('dropTitle');
+    var dropHint = document.getElementById('dropHint');
+    var submitBtn = document.getElementById('jobSubmit');
+    var statusEl = document.getElementById('jobStatus');
+    var fields = {
+        name: { wrap: document.getElementById('fName'), input: nameIn, err: document.getElementById('errName') },
+        email: { wrap: document.getElementById('fEmail'), input: emailIn, err: document.getElementById('errEmail') },
+        cv: { wrap: document.getElementById('fCv'), input: cvIn, err: document.getElementById('errCv') }
+    };
+    document.getElementById('demoNote').hidden = !CONFIG.demo;   /* الملاحظة التجريبية تظهر فقط في الوضع التجريبي */
+    var errorKeys = {};      // الحقل → مفتاح الرسالة (لإعادة ترجمتها عند تبديل اللغة)
+    var statusKey = '';
+    var sending = false;
+
+    function showError(name, key) {
+        var f = fields[name];
+        if (key) {
+            errorKeys[name] = key;
+            f.err.textContent = t(key);
+            f.wrap.classList.add('bad');
+            if (name !== 'cv') f.input.setAttribute('aria-invalid', 'true');
+        } else {
+            delete errorKeys[name];
+            f.err.textContent = '';
+            f.wrap.classList.remove('bad');
+            f.input.removeAttribute('aria-invalid');
+        }
+    }
+    function setStatus(key, isError) {
+        statusKey = key || '';
+        statusEl.textContent = key ? t(key) : '';
+        statusEl.classList.toggle('is-error', !!isError);
+    }
+
+    /* ---------- التحقق ---------- */
+    function checkName() {
+        var v = nameIn.value.trim();
+        if (!v) return 'nameReq';
+        if (v.length < 2 || !/\p{L}/u.test(v)) return 'nameShort';
+        return '';
+    }
+    function checkEmail() {
+        var v = emailIn.value.trim();
+        if (!v) return 'emailReq';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'emailBad';
+        return '';
+    }
+    function checkFile() {
+        var file = cvIn.files && cvIn.files[0];
+        if (!file) return 'fileReq';
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (CONFIG.exts.indexOf(ext) === -1) return 'fileType';
+        if (file.size === 0) return 'fileEmpty';
+        if (file.size > CONFIG.maxBytes) return 'fileBig';
+        return '';
+    }
+
+    function fmtSize(bytes) {
+        return bytes >= 1048576
+            ? (bytes / 1048576).toFixed(1) + ' ' + t('mb')
+            : Math.max(1, Math.round(bytes / 1024)) + ' ' + t('kb');
+    }
+    function renderFile() {
+        var file = cvIn.files && cvIn.files[0];
+        if (file && !errorKeys.cv) {
+            drop.classList.add('has-file');
+            /* اسم الملف وحجمه نصوص ديناميكية: نفصلها عن الترجمة التلقائية حتى لا تُستبدل */
+            dropTitle.removeAttribute('data-i18n');
+            dropHint.removeAttribute('data-i18n');
+            dropTitle.textContent = file.name;
+            dropHint.textContent = fmtSize(file.size);
+        } else {
+            drop.classList.remove('has-file');
+            dropTitle.setAttribute('data-i18n', 'job-drop-title');
+            dropHint.setAttribute('data-i18n', 'job-drop-hint');
+            dropTitle.textContent = fileDefaultTitle();
+            dropHint.textContent = fileDefaultHint();
+        }
+    }
+    function fileDefaultTitle() { return lang() === 'en' ? 'Choose your CV file' : 'اختر ملف سيرتك الذاتية'; }
+    function fileDefaultHint() { return lang() === 'en' ? 'PDF or Word, up to 5 MB' : 'PDF أو Word، بحد أقصى 5 ميجابايت'; }
+
+    function onFileChosen() {
+        var key = checkFile();
+        if (key === 'fileReq') key = '';           // اختيار ملف ثم إلغاؤه لا يُعدّ خطأ بعد
+        showError('cv', key);
+        if (key) { try { cvIn.value = ''; } catch (e) {} }
+        renderFile();
+    }
+
+    cvIn.addEventListener('change', onFileChosen);
+    document.getElementById('dropRemove').addEventListener('click', function () {
+        cvIn.value = '';
+        showError('cv', '');
+        renderFile();
+        cvIn.focus();
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-drag'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+        drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('is-drag'); });
+    });
+    drop.addEventListener('drop', function (e) {
+        var files = e.dataTransfer && e.dataTransfer.files;
+        if (!files || !files.length) return;
+        try { cvIn.files = files; } catch (err) { return; }
+        onFileChosen();
+    });
+
+    /* إزالة الخطأ فور تصحيح الحقل */
+    nameIn.addEventListener('input', function () { if (errorKeys.name && !checkName()) showError('name', ''); });
+    emailIn.addEventListener('input', function () { if (errorKeys.email && !checkEmail()) showError('email', ''); });
+    nameIn.addEventListener('blur', function () { if (nameIn.value) showError('name', checkName()); });
+    emailIn.addEventListener('blur', function () { if (emailIn.value) showError('email', checkEmail()); });
+
+    /* ---------- الإرسال ---------- */
+    function send() {
+        if (CONFIG.demo) {
+            return new Promise(function (resolve) { setTimeout(resolve, 900); });
+        }
+        var ctrl = ('AbortController' in window) ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, CONFIG.timeoutMs) : null;
+        return fetch(CONFIG.endpoint, { method: 'POST', body: new FormData(form), signal: ctrl ? ctrl.signal : undefined })
+            .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); })
+            .finally(function () { if (timer) clearTimeout(timer); });
+    }
+
+    function showDone() {
+        form.hidden = true;
+        done.hidden = false;
+        var h = document.getElementById('jobDoneTitle');
+        h.focus({ preventScroll: true });
+        done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (sending) return;
+
+        var keys = { name: checkName(), email: checkEmail(), cv: checkFile() };
+        var firstBad = null;
+        ['name', 'email', 'cv'].forEach(function (n) {
+            showError(n, keys[n]);
+            if (keys[n] && !firstBad) firstBad = n;
+        });
+        renderFile();
+        if (firstBad) {
+            setStatus('', false);
+            var target = firstBad === 'cv' ? document.querySelector('.drop-btn') : fields[firstBad].input;
+            if (target) target.focus();
+            return;
+        }
+
+        /* حقل الفخ: إن امتلأ فهذا روبوت — نُظهر نجاحاً شكلياً ولا نرسل شيئاً */
+        if (form.elements.website && form.elements.website.value) { showDone(); return; }
+
+        sending = true;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('is-sending');
+        setStatus('sending', false);
+
+        send().then(function () {
+            setStatus('', false);
+            showDone();
+        }).catch(function () {
+            setStatus('fail', true);
+        }).then(function () {
+            sending = false;
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('is-sending');
+        });
+    });
+
+    document.getElementById('jobAgain').addEventListener('click', function () {
+        form.reset();
+        ['name', 'email', 'cv'].forEach(function (n) { showError(n, ''); });
+        renderFile();
+        setStatus('', false);
+        done.hidden = true;
+        form.hidden = false;
+        nameIn.focus();
+    });
+
+    /* عند تبديل اللغة: أعد ترجمة رسائل الخطأ والحالة وعنوان منطقة الملف */
+    document.addEventListener('qh:lang', function () {
+        Object.keys(errorKeys).forEach(function (n) { fields[n].err.textContent = t(errorKeys[n]); });
+        if (statusKey) statusEl.textContent = t(statusKey);
+        var file = cvIn.files && cvIn.files[0];
+        if (file && !errorKeys.cv) dropHint.textContent = fmtSize(file.size);
+    });
+})();
+</script>
+</body>
+</html>

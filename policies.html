@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1E2E">
+<meta name="description" content="السياسات والشروط العامة للإقامة والحجز في فندق Queen ببورتسودان." data-i18n-content="pol-meta-description">
+<title data-i18n="pol-document-title">السياسات والشروط | Queen Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ==========================================================================
+   Queen Hotel — policies.html  (تخطيط خاص بصفحة السياسات)
+   الهوية والكروت (الخلفية، الحدود، الظل، حركة المرور) تأتي من style.css.
+   هنا فقط ما يميّز هذه الصفحة: التخطيط، الشارات، القوائم، الملاحظة الختامية.
+   ========================================================================== */
+
+.pol-wrap{width:min(1040px,calc(100% - 48px));margin-inline:auto;padding:24px 0 84px}
+
+/* بطاقات المواعيد الأساسية */
+.pol-highlights{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
+  gap:16px;margin-bottom:clamp(30px,4vw,42px);
+}
+.pol-badge-card{min-width:0;display:flex;align-items:center;gap:15px;padding:19px 20px}
+.pol-badge-ico{
+  width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;
+  background:rgba(196,99,58,.09);color:var(--saildeep,#C4633A);
+}
+.pol-badge-ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pol-badge-card span{display:block;font-size:.84rem;color:#64717b;margin-bottom:3px}
+.pol-badge-card strong{display:block;font-size:1.05rem;line-height:1.6;color:var(--navy,#0F1E2E);font-weight:700}
+
+/* بطاقات السياسات التفصيلية */
+.pol-grid{display:grid;gap:20px}
+.pol-card{position:relative;min-width:0;padding:clamp(22px,3.2vw,32px);overflow:hidden}
+.pol-card-head{display:flex;align-items:center;gap:13px;margin-bottom:15px}
+.pol-num{
+  width:36px;height:36px;flex:0 0 36px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(196,99,58,.09);color:var(--saildeep,#C4633A);font-weight:800;font-size:.92rem;
+  transition:background-color var(--qh-motion),color var(--qh-motion);
+}
+.pol-card:hover .pol-num,.pol-card:focus-within .pol-num,.pol-card.is-touched .pol-num{background:var(--saildeep);color:#fff}
+.pol-card h2{min-width:0;margin:0;font:700 clamp(1.2rem,2.3vw,1.58rem)/1.45 var(--display);color:var(--navy,#0F1E2E)}
+.pol-list{list-style:none;padding:0;margin:0;display:grid;gap:11px}
+.pol-list li{position:relative;padding-right:21px;color:#475569;font-size:.96rem;line-height:1.9;overflow-wrap:anywhere}
+html[dir="ltr"] .pol-list li{padding-right:0;padding-left:21px}
+.pol-list li::before{content:"";position:absolute;right:0;top:.78em;width:7px;height:7px;border-radius:50%;background:#C4633A}
+html[dir="ltr"] .pol-list li::before{right:auto;left:0}
+.pol-list li strong{color:var(--navy,#0F1E2E);font-weight:800}
+
+/* الملاحظة الختامية */
+.pol-note{
+  margin-top:30px;padding:21px 24px;border-radius:15px;text-align:center;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.12);
+  color:#E2E8F0;font-size:.93rem;line-height:1.9;
+}
+
+/* ملخص الإلغاء المرئي */
+.pol-timeline{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.pol-tl{display:grid;gap:3px;padding:13px 16px;border:1px solid;border-radius:13px;font-size:.92rem;line-height:1.7}
+.pol-tl strong{color:inherit;font-size:.95rem;font-weight:800}
+.pol-tl.free{background:rgba(74,107,92,.10);border-color:rgba(74,107,92,.32);color:#2f4a3d}
+.pol-tl.late{background:rgba(196,99,58,.09);border-color:rgba(196,99,58,.30);color:#80391b}
+.pol-list li a{color:var(--saildeep,#AE5230);text-decoration:underline;text-underline-offset:3px}
+.pol-list li a:hover{color:var(--navy,#0F1E2E)}
+
+@media(max-width:768px){
+  .pol-wrap{width:min(calc(100% - 32px),620px);padding-top:18px;padding-bottom:58px}
+  .pol-highlights{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+  .pol-badge-card{padding:16px 17px}
+  .pol-grid{gap:15px}
+  .pol-card{padding:21px 18px}
+  .pol-card-head{align-items:flex-start;gap:11px;margin-bottom:13px}
+  .pol-card h2{font-size:1.22rem}
+  .pol-list{gap:10px}
+  .pol-list li{font-size:.93rem;line-height:1.85;padding-right:19px}
+  html[dir="ltr"] .pol-list li{padding-right:0;padding-left:19px}
+  .pol-note{margin-top:24px;padding:18px 16px}
+  .pol-timeline{grid-template-columns:1fr}
+  .pol-card a{padding-block:4px}
+}
+@media(prefers-reduced-motion:reduce){.pol-num{transition:none!important}}
+</style>
+<style>
+.pol-privacy-link{text-align:center;margin:18px 0 0}.pol-privacy-link a{color:#e8a17e;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+</style>
+</head>
+<body>
+
+<script src="layout.js?v=3" data-part="header"></script>
+
+<main id="main">
+  <!-- رأس الصفحة -->
+  <section class="page-head" aria-labelledby="polTitle">
+    <div class="hero-lattice" aria-hidden="true"></div>
+    <div class="eyebrow" data-i18n="pol-eyebrow">HOTEL POLICIES</div>
+    <h1 id="polTitle" data-i18n="pol-title">سياسات الفندق وشروط الإقامة</h1>
+    <p data-i18n="pol-intro">نحرص على وضوح الإجراءات وتنظيمها بما يضمن راحتك وسلامتك ويتوافق مع اللوائح الفندقية المحلية.</p>
+    <div class="page-head-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13L4 14zM13 6l7 8-7 2zM3 18h18l-3 3H6z"/></svg></div>
+  </section>
+
+  <nav class="jump-nav" aria-label="أقسام الصفحة" data-i18n-label="nav-sections">
+    <a href="#pol-checkin" data-i18n="pol-nav-1">التسجيل والوثائق</a>
+    <a href="#pol-pay" data-i18n="pol-nav-2">الحجز والدفع</a>
+    <a href="#pol-cancel" data-i18n="pol-nav-3">الإلغاء والتعديل</a>
+    <a href="#pol-kids" data-i18n="pol-nav-4">الأطفال والزوار</a>
+    <a href="#pol-safety" data-i18n="pol-nav-5">السلامة والخصوصية</a>
+    <a href="privacy.html" data-i18n="pol-nav-6">سياسة الخصوصية</a>
+  </nav>
+
+  <div class="pol-wrap">
+    <!-- ملخص المواعيد الأساسية -->
+    <div class="pol-highlights reveal">
+      <div class="pol-badge-card">
+        <div class="pol-badge-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div>
+          <span data-i18n="pol-checkin-label">تسجيل الدخول (Check-in)</span>
+          <strong data-i18n="pol-checkin-time">ابتداءً من 2:00 ظهراً</strong>
+        </div>
+      </div>
+
+      <div class="pol-badge-card">
+        <div class="pol-badge-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+        </div>
+        <div>
+          <span data-i18n="pol-checkout-label">تسجيل المغادرة (Check-out)</span>
+          <strong data-i18n="pol-checkout-time">حتى 12:00 ظهراً</strong>
+        </div>
+      </div>
+
+      <div class="pol-badge-card">
+        <div class="pol-badge-ico">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h4M7 13h10"/></svg>
+        </div>
+        <div>
+          <span data-i18n="pol-docs-label">الوثائق المطلوبة</span>
+          <strong data-i18n="pol-docs-value">إثبات هوية ساري المفعول</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- بطاقات السياسات التفصيلية -->
+    <div class="pol-grid">
+
+      <!-- 1. إجراءات الدخول والمغادرة والوثائق الرسمية -->
+      <article class="pol-card reveal" id="pol-checkin">
+        <div class="pol-card-head">
+          <span class="pol-num">01</span>
+          <h2 data-i18n="pol-sec-1">إجراءات التسجيل واللوائح المحلية</h2>
+        </div>
+        <ul class="pol-list">
+          <li data-i18n-html="pol-li-1-1"><strong>إثبات الهوية:</strong> وفقاً للوائح الضيافة والأمن المحلية في السودان، يُشترط إبراز بطاقة الهوية الوطنية أو جواز سفر ساري المفعول لجميع النزلاء عند تسجيل الدخول.</li>
+          <li data-i18n-html="pol-li-1-2"><strong>تسجيل العائلات:</strong> يُطلب تقديم وثيقة إثبات الزواج أو دفتر العائلة للنزلاء المتزوجين التزاماً بالقوانين التنظيمية المعمول بها في البلاد.</li>
+          <li data-i18n-html="pol-li-1-3"><strong>الدخول المبكر والمغادرة المتأخرة:</strong> يخضع تسجيل الدخول المبكر أو المغادرة المتأخرة لتوفر الغرف، وقد تُطبق رسوم إضافية بحسب مدة التمديد.</li>
+        </ul>
+      </article>
+
+      <!-- 2. الحجز والدفع -->
+      <article class="pol-card reveal" id="pol-pay">
+        <div class="pol-card-head">
+          <span class="pol-num">02</span>
+          <h2 data-i18n="pol-sec-2">سياسة الحجز والدفع</h2>
+        </div>
+        <ul class="pol-list">
+          <li data-i18n-html="pol-li-2-1"><strong>تأكيد الحجز:</strong> يُعتبر الحجز مؤكداً بعد استلام إشعار التأكيد من إدارة الفندق أو إتمام الدفعة المقدمة المتفق عليها.</li>
+          <li data-i18n-html="pol-li-2-2"><strong>وسائل الدفع:</strong> يقبل الفندق الدفع النقدي بالعملة المحلية أو التحويلات البنكية المعتمدة (مثل فيزا وتطبيق بنكك وفوري) عند الوصول أو الحجز المسبق.</li>
+          <li data-i18n-html="pol-li-2-3"><strong>حجوزات القاعات والمناسبات:</strong> تتطلب حجوزات القاعات سداد دفعة حجز مسبقة لتثبيت الموعد وتجهيز القاعة حسب الترتيب المطلوب.</li>
+        </ul>
+      </article>
+
+      <!-- 3. الإلغاء والتعديل -->
+      <article class="pol-card reveal" id="pol-cancel">
+        <div class="pol-card-head">
+          <span class="pol-num">03</span>
+          <h2 data-i18n="pol-sec-3">سياسة الإلغاء وتعديل المواعيد</h2>
+        </div>
+        <div class="pol-timeline">
+          <div class="pol-tl free"><strong data-i18n="pol-tl-free-t">قبل الوصول بأكثر من 48 ساعة</strong><span data-i18n="pol-tl-free-d">إلغاء أو تعديل مجاني لحجوزات الغرف</span></div>
+          <div class="pol-tl late"><strong data-i18n="pol-tl-late-t">أقل من 48 ساعة أو عدم الحضور</strong><span data-i18n="pol-tl-late-d">يحق للفندق احتساب قيمة الليلة الأولى</span></div>
+        </div>
+        <ul class="pol-list">
+          <li data-i18n-html="pol-li-3-3"><strong>تعديل مواعيد القاعات:</strong> يُرجى إخطار إدارة الفندق قبل <strong>5 أيام</strong> على الأقل لتعديل أو إلغاء حجز قاعات الاجتماعات والمناسبات.</li>
+          <li data-i18n-html="pol-li-3-4"><strong>طريقة الإلغاء أو التعديل:</strong> تواصل مع الفندق عبر <a data-contact="tel" href="#">الهاتف</a> أو <a data-contact="wa" href="#">واتساب</a> أو <a data-contact="mail" href="#">البريد الإلكتروني</a> مع ذكر رقمك المرجعي (مثل <bdi dir="ltr">QN-2026-00123</bdi>).</li>
+        </ul>
+      </article>
+
+      <!-- 4. الإقامة والأطفال والزوار -->
+      <article class="pol-card reveal" id="pol-kids">
+        <div class="pol-card-head">
+          <span class="pol-num">04</span>
+          <h2 data-i18n="pol-sec-4">الأطفال، الأسرّة الإضافية، والزوار</h2>
+        </div>
+        <ul class="pol-list">
+          <li data-i18n-html="pol-li-4-1"><strong>إقامة الأطفال:</strong> يُرحب بالأطفال من جميع الأعمار، وتكون إقامة طفل واحد دون سن <strong>6 سنوات</strong> مجانية عند استخدام الأسرّة المتوفرة في الغرفة.</li>
+          <li data-i18n-html="pol-li-4-2"><strong>الأسرّة الإضافية:</strong> تتوفر أسرّة إضافية عند الطلب المسبق مقابل رسوم رمزية لكل ليلة بحسب سعة الغرفة.</li>
+          <li data-i18n-html="pol-li-4-3"><strong>استقبال الزوار:</strong> يُسمح باستقبال الزوار في البهو والمطعم والحديقة الخارجية؛ ويُشترط تسجيل بياناتهم في الاستقبال في حال الصعود إلى الغرف.</li>
+        </ul>
+      </article>
+
+      <!-- 5. قواعد السلامة والهدوء العام -->
+      <article class="pol-card reveal" id="pol-safety">
+        <div class="pol-card-head">
+          <span class="pol-num">05</span>
+          <h2 data-i18n="pol-sec-5">السلامة، الهدوء، وحماية الخصوصية</h2>
+        </div>
+        <ul class="pol-list">
+          <li data-i18n-html="pol-li-5-1"><strong>سياسة التدخين:</strong> يُمنع التدخين تماماً داخل الغرف والممرات والقاعات المغلقة حفاظاً على سلامة وراحة الجميع، وتتوفر أماكن مخصصة لذلك في المساحات المفتوحة.</li>
+          <li data-i18n-html="pol-li-5-2"><strong>الحفاظ على الهدوء:</strong> نرجو الالتزام بالهدوء التام في الممرات والغرف بعد الساعة <strong>11:00 ليلاً</strong> احتراماً لراحة بقية النزلاء.</li>
+          <li data-i18n-html="pol-li-5-3"><strong>المقتنيات الشخصية:</strong> تتوفر خزائن آمنة داخل الغرف، كما يوفر الاستقبال خدمة حفظ الأمانات، والفندق غير مسؤول عن المقتنيات الثمينة المتروكة دون تأمين.</li>
+          <li data-i18n-html="pol-li-5-4"><strong>حماية البيانات:</strong> تُحفظ بيانات الحجز في خدمات سحابية تابعة لجهات خارجية (مثل Google) لإدارة الحجوزات فقط، ولا تُستخدم لأي غرض آخر ولا تُباع ولا تُشارك مع أي طرف آخر.</li>
+        </ul>
+      </article>
+
+
+    </div>
+
+    <!-- ملاحظة ختامية -->
+    <div class="pol-note reveal" data-i18n-html="pol-note">
+      تحتفظ إدارة فندق <strong>Queen</strong> بحق تحديث هذه السياسات بما يتماشى مع الأنظمة الفندقية والقوانين المحلية. لأي استفسارات خاصة قبل الحجز، يسعد فريق الاستقبال بخدمتكم على مدار الساعة.
+    </div>
+
+    <p class="pol-privacy-link"><a href="privacy.html" data-i18n="pol-sec-6">سياسة الخصوصية</a></p>
+
+  </div>
+
+  <!-- الختام -->
+  <section class="closing">
+    <div class="eyebrow" data-i18n="pol-closing-eyebrow">READY TO STAY</div>
+    <h2 data-i18n="pol-closing-title">هل كل شيء واضح ومناسب لك؟</h2>
+    <p data-i18n="pol-closing-text">يسعدنا استقبالك وتوفير إقامة هادئة ومريحة في بورتسودان.</p>
+    <a class="btn" href="booking.html" data-i18n="pol-book">انتقل إلى الحجز</a>
+  </section>
+</main>
+
+<script src="layout.js?v=3" data-part="footer"></script>
+<script src="main.js?v=3" defer></script>
+</body>
+</html>

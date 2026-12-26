@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0F1E2E">
+<meta name="description" content="عن فندق Queen في بورتسودان.">
+<title>عن الفندق | Queen Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+.about-head{padding-bottom:26px}
+.about-ship{display:flex;justify-content:center;margin-bottom:14px}
+.about-ship svg{width:44px;height:44px;fill:var(--sail)}
+.about-photos{width:min(980px,calc(100% - 32px));margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.about-photos figure{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:48% 48% 10px 10px/30% 30% 8px 8px;border:1px solid rgba(232,228,220,.4);background:#162B40}
+
+.about-photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}
+.about-photos figure:hover img{transform:scale(1.05)}
+.about-photos figcaption{position:absolute;inset-inline:0;bottom:0;padding:28px 8px 12px;text-align:center;font-weight:700;background:linear-gradient(transparent,rgba(5,15,25,.85))}
+.about-story{max-width:680px;margin:0 auto;padding:44px 24px 10px;text-align:center;color:#c4cdd4;line-height:2.2}
+.about-vm{width:min(900px,calc(100% - 32px));margin:26px auto 48px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-vm article{padding:24px 22px;border:1px solid rgba(232,228,220,.14);border-top:3px solid var(--sail);border-radius:12px;background:var(--navy2);text-align:center}
+.about-vm h2{font:700 1.4rem/1.4 var(--display);margin-bottom:8px;color:#e49a76}
+.about-vm p{color:#c4cdd4;font-size:.95rem;line-height:2}
+@media(max-width:640px){.about-photos{gap:10px}.about-vm{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="layout.js?v=3" data-part="header"></script>
+<main>
+<section class="page-head about-head"><div class="hero-lattice" aria-hidden="true"></div>
+<div class="about-ship" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13L4 14zM13 6l7 8-7 2zM3 18h18l-3 3H6z"/></svg></div>
+<div class="eyebrow" data-i18n="ab-eye">عن الفندق</div>
+<h1 data-i18n="about-title">عن فندق Queen</h1></section>
+<section class="about-photos">
+<figure><img src="facade.jpg" alt="واجهة فندق Queen" data-i18n-alt="ab-alt-facade"><figcaption data-i18n="ab-facade">واجهة الفندق</figcaption></figure>
+<figure><img src="reception.jpg" alt="استقبال فندق Queen" data-i18n-alt="ab-alt-reception"><figcaption data-i18n="ab-reception">الاستقبال</figcaption></figure>
+</section>
+<p class="about-story" data-i18n="about-text">فندق Queen هو بوابتكم إلى بورتسودان، مدينة الميناء التي تجمع بين عبق التاريخ ونسائم البحر الأحمر. نقدم إقامة تليق بضيوفنا من رجال الأعمال والعائلات، في مكان يجمع الراحة والموقع المتميز.</p>
+<section class="about-vm">
+<article><h2 data-i18n="ab-vision-t">رؤيتنا</h2><p data-i18n="ab-vision">أن يكون فندق Queen العنوان الأول للضيافة في بورتسودان، حيث يلتقي دفء المدينة براحة الإقامة.</p></article>
+<article><h2 data-i18n="ab-mission-t">رسالتنا</h2><p data-i18n="ab-mission">نقدم إقامة مريحة وآمنة وخدمة صادقة للعائلات ورجال الأعمال، ونهتم بالتفاصيل من لحظة الوصول حتى المغادرة.</p></article>
+</section>
+<section class="stats"><div class="stat-item"><h2>5</h2><p data-i18n="stat-types">أنواع غرف</p></div><div class="stat-item"><h2>40</h2><p data-i18n="stat-total">غرفة إجمالاً</p></div><div class="stat-item"><h2>20</h2><p data-i18n="stat-airport">دقيقة من المطار</p></div></section>
+<section class="room-types"><div class="rt-head"><h2 data-i18n="types-title">أنواع الغرف</h2></div>
+<div class="rt-grid"><article class="rt-card"><h3 data-i18n="rt-single">غرفة مفردة</h3><p data-i18n="rt-single-meta">10 غرف · 18 م²</p></article><article class="rt-card"><h3 data-i18n="rt-double">غرفة مزدوجة</h3><p data-i18n="rt-double-meta">14 غرفة · 24 م²</p></article><article class="rt-card"><h3 data-i18n="rt-twin">غرفة توأم</h3><p data-i18n="rt-twin-meta">8 غرف · 26 م²</p></article><article class="rt-card"><h3 data-i18n="rt-family">غرفة عائلية</h3><p data-i18n="rt-family-meta">5 غرف · 34 م²</p></article><article class="rt-card"><h3 data-i18n="rt-suite">جناح</h3><p data-i18n="rt-suite-meta">3 أجنحة · 48 م²</p></article></div>
+<a class="btn" href="booking.html" data-i18n="pol-book">انتقل إلى الحجز</a></section>
+<section class="map-section"><h2 data-i18n="map-title">موقعنا</h2><iframe src="https://maps.google.com/maps?q=Port+Sudan&output=embed" title="خريطة بورتسودان" loading="lazy"></iframe></section>
+</main>
+<script src="layout.js?v=3" data-part="footer"></script>
+<script src="main.js?v=3"></script>
+</body>
+</html>

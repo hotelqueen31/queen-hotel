@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحجز | فندق Queen</title>
+<meta name="description" content="احجز غرفتك أو قاعتك في فندق Queen ببورتسودان.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css">
+<style>
+/* صفحة الحجز: الهيدر والفوتر والعنوان من style.css، وهنا المحتوى فقط (بطاقات بيج) */
+[hidden]{display:none!important}
+.hdr-book{display:none!important}
+.bk,#cal{--paper:#F5F2EC;--ink:#0F1E2E;--mute:#52626F;--line:rgba(15,30,46,.14);--reef:#4A6B5C;--err:#A63A2B}
+.bk{width:min(1120px,calc(100% - 32px));margin:0 auto;padding-bottom:70px}
+.demo{background:rgba(232,228,220,.08);border-inline-start:4px solid var(--sail);border-radius:8px;padding:10px 16px;margin-bottom:22px;font-size:14px}
+.steps{list-style:none;display:flex;margin-bottom:24px}
+.steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative;font-size:13px;color:#9dabb6;text-align:center}
+.steps li::before{content:'';position:absolute;top:15px;inset-inline-start:50%;width:100%;height:2px;background:rgba(232,228,220,.18)}
+.steps li:last-child::before{display:none}
+.steps .dot{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--navy);border:2px solid var(--shell)}
+.steps .dot .ico{width:18px;height:18px}
+.steps li.cur{color:var(--pearl);font-weight:700}.steps li.cur .dot{background:var(--saildeep);border-color:var(--saildeep);color:#fff}
+.steps li.done .dot,.steps li.done::before{background:#4A6B5C;border-color:#4A6B5C;color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.bk .card{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 7px 20px rgba(2,12,22,.2)}
+.bk h2{font:700 24px/1.4 var(--display);margin-bottom:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.f{display:grid;gap:4px;align-content:start}.full{grid-column:1/-1}
+.f label{font-weight:700;font-size:14px}.f label small{color:var(--mute);font-weight:400}
+.bk input,.bk select,.bk textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--shell);border-radius:8px;padding:9px 12px;min-height:46px}
+.bk textarea{min-height:84px;resize:vertical}
+.bk input:focus,.bk select:focus,.bk textarea:focus{outline:none;border-color:var(--sail);box-shadow:0 0 0 3px rgba(196,99,58,.3)}
+.bk input[data-cal]{cursor:pointer;text-align:center}
+.f.bad input{border-color:var(--err)}
+.msg-err{color:var(--err);font-size:13px}
+.ucap{font-weight:700;margin-top:6px}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ucard{display:block;padding:0 0 8px;overflow:hidden;text-align:start;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;font:inherit;cursor:pointer}
+.ucard img,.ucard .ph{display:grid;place-items:center;width:100%;height:90px;object-fit:cover;background:var(--navy2);color:var(--sail);font-size:28px}
+.ucard b,.ucard em{display:block;padding:2px 10px}.ucard em{font-style:normal;font-weight:700;color:var(--saildeep)}
+.ucard.on{border-color:var(--sail);box-shadow:0 0 0 3px rgba(196,99,58,.3)}
+.gbox{border:1px solid var(--line);border-radius:12px;padding:14px}
+.gcap{color:var(--mute);font-size:14px;margin-bottom:8px}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.num{display:flex;align-items:center;justify-content:space-between;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:5px}
+.num button{width:40px;height:40px;border:0;border-radius:10px;background:var(--navy);color:var(--pearl);font-size:22px;line-height:1;cursor:pointer}
+.num button:disabled{opacity:.3}
+.avail{margin-top:10px;font-size:14px;display:flex;gap:8px;align-items:center}.avail:empty{display:none}
+.avail::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--shell);flex:none}
+.avail.ok::before{background:var(--reef)}.avail.few::before{background:var(--sail)}.avail.no::before{background:var(--err)}
+.alert{background:#fff;border:1px solid var(--err);color:var(--err);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.actions.center{justify-content:center}
+.bk .btn{min-height:48px;border-radius:8px;cursor:pointer;font-family:var(--body)}
+.bk .card .btn.ghost{color:var(--ink);border-color:var(--mute)}
+.pay{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:0;margin:0 0 18px}
+.pay legend{font-weight:700;margin-bottom:10px}
+.pay label{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;min-height:108px;padding:12px 6px;background:#fff;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.bk .pay input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pay label:has(input:checked){border-color:var(--sail);background:#fbf1ec}
+.pay label:has(input:focus-visible){outline:3px solid var(--sail)}
+.pay small{color:var(--mute);line-height:1.4}
+.warn{background:#fdf0d8;border:1px solid #c99a3d;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-weight:700;font-size:14px}
+.gate{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.gate h3{margin-bottom:8px}
+.bk dl>div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bk dt{color:var(--mute)}.bk dd{font-weight:700;text-align:end;min-width:0;overflow-wrap:anywhere}
+.gate dl{margin-bottom:14px}
+.note{background:rgba(74,107,92,.14);border-radius:8px;padding:10px 14px;margin:12px 0}
+.lock{display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:14px;color:var(--mute)}
+.lock b{color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.policy{font-size:13px;color:var(--mute);margin-top:12px}
+.sum{position:sticky;top:calc(var(--header-h) + 14px)}
+.sum .tot{border-bottom:0;font-size:18px!important}
+.editbtn{background:none;border:1px solid var(--saildeep);color:var(--saildeep);border-radius:999px;padding:4px 18px;font:700 13px var(--body);cursor:pointer;margin-bottom:6px}
+.inline-sum{display:none;margin-bottom:18px;background:rgba(15,30,46,.05);border-radius:10px;padding:12px}
+.inline-sum .tot{display:none!important}
+#stage{position:relative}
+#stage.busy form{visibility:hidden}
+.verify{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;text-align:center;padding:20px;background:var(--paper);border-radius:18px;z-index:5}
+.spin{width:56px;height:56px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--sail);animation:bkSpin .9s linear infinite}
+@keyframes bkSpin{to{transform:rotate(360deg)}}
+.done{text-align:center}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--reef);color:#fff;display:grid;place-items:center;margin:0 auto 14px}
+.tick .ico{width:34px;height:34px}
+.ref{display:inline-block;margin:6px 0 12px;padding:10px 18px;border:2px dashed var(--ink);border-radius:8px;font:700 24px/1.2 var(--body);letter-spacing:1px;direction:ltr}
+.sum-in{max-width:460px;margin:14px auto;text-align:start}
+.extra h2{margin:40px 0 14px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.bk .trio .card{padding:18px}
+.extra details{background:var(--paper);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:10px}
+.extra summary{cursor:pointer;font-weight:700}
+.pricebar{display:none;position:fixed;inset-inline:0;bottom:0;z-index:90;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(11,26,41,.97);border-top:1px solid rgba(232,228,220,.18)}
+.pricebar small{display:block;color:var(--shell);font-size:12px}.pricebar b{font:700 26px/1.1 var(--display);direction:ltr;unicode-bidi:isolate}
+.pricebar .btn{min-height:46px;cursor:pointer;border-radius:8px}
+#cal{width:310px;max-width:calc(100vw - 24px);margin:auto;padding:12px;background:var(--paper);color:var(--ink);border:0;border-radius:12px}
+#cal::backdrop{background:rgba(15,30,46,.65)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-h button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font-size:20px;cursor:pointer}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-g small{color:var(--mute);font-size:11px}
+.cal-g button{height:36px;border:0;border-radius:6px;background:none;color:inherit;font:inherit;cursor:pointer}
+.cal-g button:disabled,.cal-h button:disabled{opacity:.3;cursor:default}
+.cal-g button.today{box-shadow:inset 0 0 0 1px var(--sail)}.cal-g button.on{background:var(--saildeep);color:#fff}
+#cal .x{display:block;width:100%;margin-top:8px;padding:6px;background:none;border:0;border-top:1px solid var(--line);color:var(--saildeep);cursor:pointer}
+@media (max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr)}.sum{display:none}.inline-sum{display:block}
+  .pricebar{display:flex}
+  #stage .actions button[type="submit"]{display:none}
+  .site-footer{padding-bottom:100px}
+  .back-top{bottom:86px!important}
+}
+@media (max-width:600px){
+  .grid2,.gcols,.trio{grid-template-columns:minmax(0,1fr)}
+  .pay{grid-template-columns:1fr 1fr}
+  .steps li{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </defs>
+</svg>
+
+<script src="layout.js?v=3" data-part="header"></script>
+
+<main id="main">
+  <section class="page-head"><div class="hero-lattice" aria-hidden="true"></div>
+    <div class="eyebrow">BOOKING</div>
+    <h1 id="pageTitle"></h1>
+    <p id="pageLead"></p>
+    <div class="page-head-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v13L4 14zM13 6l7 8-7 2zM3 18h18l-3 3H6z"/></svg></div>
+  </section>
+  <div class="bk">
+    <p class="demo" id="demoNote"></p>
+    <ol class="steps" id="steps" aria-label="steps"></ol>
+    <div class="layout">
+      <section class="card" id="stage"></section>
+      <aside class="card sum" id="summary" aria-label="summary"></aside>
+    </div>
+    <div class="extra" id="extra"></div>
+  </div>
+</main>
+
+<div class="pricebar" id="priceBar" hidden>
+  <div class="pb-t"><small id="pbSub"></small><b id="pbAmt"></b></div>
+  <button class="btn" type="button" id="pbBtn"></button>
+</div>
+<dialog id="cal"></dialog>
+
+<script src="layout.js?v=3" data-part="footer"></script>
+<script src="main.js?v=3" defer></script>
+<script src="queen-api.js"></script>
+<script>
+(() => {
+
+/* =====================================================================
+   1) البيانات (نفس أسعار وأسماء صفحة الغرف والقاعات)
+   ===================================================================== */
+const UNITS = {
+  room: {
+    single: { ar: 'غرفة مفردة', en: 'Single Room', price: 45, count: 10, max: 1 },
+    double: { ar: 'غرفة مزدوجة', en: 'Double Room', price: 65, count: 14, max: 2 },
+    twin:   { ar: 'غرفة توأم', en: 'Twin Room', price: 65, count: 8, max: 2 },
+    family: { ar: 'غرفة عائلية', en: 'Family Room', price: 95, count: 5, max: 4 },
+    suite:  { ar: 'جناح', en: 'Suite', price: 140, count: 3, max: 4 }
+  },
+  hall: {
+    meeting: { ar: 'قاعة الاجتماعات', en: 'Meeting Hall', price: 150, max: 40, cap: { theatre: 40, banquet: 30, ushape: 20 } },
+    banquet: { ar: 'قاعة الحفلات', en: 'Banquet Hall', price: 400, max: 150, cap: { theatre: 150, banquet: 100, ushape: 50 } }
+  }
+};
+const LAYOUTS = { theatre: { ar: 'مسرحي', en: 'Theatre' }, banquet: { ar: 'طاولات مستديرة', en: 'Round tables' }, ushape: { ar: 'حرف U', en: 'U-shape' } };
+const PAY = {
+  visa: { ar: 'فيزا', en: 'Visa', icon: 'card', ds: { ar: 'بطاقة دولية', en: 'International card' } },
+  bankak: { ar: 'بنكك', en: 'Bankak', icon: 'bank', ds: { ar: 'تحويل عبر التطبيق', en: 'Via the app' } },
+  fawry: { ar: 'فوري', en: 'Fawry', icon: 'phone', ds: { ar: 'محفظة إلكترونية', en: 'E-wallet' } },
+  pay_on_arrival: { ar: 'الدفع عند الوصول', en: 'Pay on arrival', icon: 'key', ds: { ar: 'عند تسجيل الدخول', en: 'At check-in' } }
+};
+const PHOTOS = {
+  single: 'singel1-room.jpg', double: 'double1-room.jpg', twin: 'twin1-room.jpg',
+  family: 'family1-room.jpg', suite: 'suite1-bedroom.jpg',
+  meeting: 'Meeting-Room1.jpg', banquet: 'Wedding-Hall.jpg'
+};
+const LOCK_MINUTES = 15;   // قفل مؤقت للغرفة/القاعة (SRS: 10-15 دقيقة)
+
+/* 2) واجهة الخادم في ملف queen-api.js (الوضع التجريبي يقرأ UNITS و LOCK_MINUTES من هنا) */
+window.UNITS = UNITS;
+window.LOCK_MINUTES = LOCK_MINUTES;
+
+/* =====================================================================
+   3) النصوص (عربي / English)
+   ===================================================================== */
+const TXT = {
+  ar: {
+    back: '← الغرف والقاعات', title: 'احجز إقامتك', titleHall: 'احجز قاعتك',
+    lead: 'خطوات قليلة وواضحة، ولا يستغرق الأمر أكثر من دقيقتين.',
+    demo: 'نسخة تجريبية: لا يتم أي خصم فعلي من أي حساب.',
+    s_stay: 'الإقامة', s_event: 'المناسبة', s_data: 'بياناتك', s_pay: 'الدفع', s_confirm: 'التأكيد',
+    h_stay: 'اختر إقامتك', h_event: 'حدد مناسبتك', h_data: 'بياناتك', h_pay: 'بياناتك والدفع', sel: 'ما اخترته', unit: 'الغرفة / القاعة', rooms: 'الغرف', halls: 'القاعات',
+    checkin: 'تاريخ الوصول', checkout: 'تاريخ المغادرة', eventDate: 'تاريخ المناسبة', guests: 'عدد الأشخاص', layout: 'شكل الجلوس',
+    name: 'الاسم الكامل', phone: 'رقم الهاتف', email: 'البريد الإلكتروني', notes: 'طلبات خاصة', optional: '(اختياري)',
+    needDates: 'الرجاء اختيار تاريخ الوصول والمغادرة أولاً', needDate: 'الرجاء اختيار تاريخ المناسبة أولاً', badRange: 'تاريخ المغادرة يجب أن يكون بعد الوصول',
+    eName: 'اكتب اسمين إلى أربعة أسماء، بالحروف فقط (كل اسم حرفان على الأقل)', ePhone: 'رقم سوداني (09 أو 01 ثم 8 أرقام) أو دولي يبدأ بـ +', eEmail: 'اكتب بريداً إلكترونياً صحيحاً', eGuests: n => `أقصى عدد لهذا الاختيار ${n}`,
+    eTxn: 'اكتب رقم العملية (من 8 إلى 14 رقماً)', eOtp: 'اكتب رمز التحقق (6 أرقام)', failUsed: 'رقم العملية ده مستخدم في حجز سابق. راجع الرقم وحاول تاني.', failOtp: 'رمز التحقق غير صحيح، ولم يتم الدفع. حاول تاني.',
+    demoPay: 'موقع تجريبي: لا تحوّل أي مبلغ ولا تكتب بيانات بطاقتك الحقيقية.', accNo: 'رقم الحساب', accName: 'اسم الحساب', accFake: 'حساب تجريبي، ليس حقيقياً', amount: 'المبلغ المطلوب',
+    txn: 'رقم العملية', txnHint: 'في التجربة اكتب أي أرقام وهمية.', gate: 'بوابة دفع تجريبية', card: 'بطاقة تجريبية', otpShow: 'رمز التحقق التجريبي', otp: 'اكتب رمز التحقق',
+    verVisa: 'جارٍ التأكد من البنك…', verTxn: 'جارٍ مطابقة العملية…', payBtn: 'ادفع', verifyBtn: 'تحقق من الدفع', retry: 'حاول تاني', edit: 'تعديل',
+    status: 'حالة الدفع', paid: 'تم الدفع (محاكاة)', atDesk: 'عند الوصول', txnNo: 'رقم المعاملة', when: 'وقت الحجز', copy: 'نسخ الرقم المرجعي', copied: 'تم النسخ',
+    chk: 'جارٍ التحقق من التوفر…', roomOk: n => `متاح (${n} متبقية)`, roomFew: n => `متبقٍ ${n} فقط`, roomNo: 'غير متاح في هذه التواريخ، جرّب تواريخ أخرى', hallOk: 'القاعة متاحة في هذا التاريخ', hallNo: 'القاعة محجوزة في هذا التاريخ، اختر تاريخاً آخر',
+    pickDates: 'اختر التواريخ', badDate: 'تاريخ غير صحيح أو قديم. اكتبه بالأرقام مثل 28/12/2026', next: 'متابعة', send: 'إرسال الطلب', backBtn: 'رجوع', confirm: 'تأكيد الحجز',
+    payTitle: 'اختر طريقة الدفع', payDemo: 'وضع تجريبي: لا خصم فعلي.',
+    arrival: 'سيُحجز لك لمدة 24 ساعة، وإن لم تصل خلالها يُلغى الحجز تلقائياً.',
+    lock: 'الحجز محفوظ لك مؤقتاً لمدة', lockEnd: 'انتهت مهلة الحجز المؤقت. يرجى المحاولة مرة أخرى.', ePayPhone: 'اكتب رقم الهاتف المرتبط',
+    policy: 'بالمتابعة توافق على', policyLink: 'سياسة الإلغاء',
+    sumTitle: 'ملخص الحجز', date: 'التاريخ', nights: 'عدد الليالي', night: 'سعر الليلة', day: 'سعر اليوم', total: 'الإجمالي', payment: 'طريقة الدفع', empty: '—', nightsN: n => n === 1 ? 'ليلة واحدة' : n === 2 ? 'ليلتان' : n <= 10 ? `${n} ليالٍ` : `${n} ليلة`,
+    personsN: n => n === 1 ? 'شخص واحد' : n === 2 ? 'شخصان' : n <= 10 ? `${n} أشخاص` : `${n} شخصاً`,
+    okRoom: 'تم استلام حجزك', okHall: 'تم استلام طلبك', ref: 'الرقم المرجعي', hallMsg: 'سيتواصل معك الفندق خلال 24 ساعة للتأكيد.', sent: 'نسخة تجريبية: لم يُرسل تأكيد فعلي، احتفظ بالرقم المرجعي.', choose: 'اختر من التقويم', close: 'إغلاق', adults: 'بالغون', children: 'أطفال', pastDate: 'لا يمكن اختيار تاريخ سابق', failed: 'تعذر إتمام الطلب، حاول مرة أخرى.',
+    home: 'العودة للصفحة الرئيسية', cancel: 'السياسات'
+  },
+  en: {
+    back: '← Rooms & Halls', title: 'Book your stay', titleHall: 'Book your hall',
+    lead: 'A few simple steps.',
+    demo: 'Demo version: no real charge.',
+    s_stay: 'Your stay', s_event: 'Your event', s_data: 'Your details', s_pay: 'Payment', s_confirm: 'Confirmation',
+    h_stay: 'Choose your stay', h_event: 'Plan your event', h_data: 'Your details', h_pay: 'Details & payment', sel: 'Your selection', unit: 'Room / Hall', rooms: 'Rooms', halls: 'Halls',
+    checkin: 'Check-in', checkout: 'Check-out', eventDate: 'Event date', guests: 'Guests', layout: 'Seating layout',
+    name: 'Full name', phone: 'Phone number', email: 'Email', notes: 'Special requests', optional: '(optional)',
+    needDates: 'Please choose check-in and check-out dates first', needDate: 'Please choose the event date first', badRange: 'Check-out must be after check-in',
+    eName: 'Enter 2 to 4 names, letters only (2+ letters each)', ePhone: 'Sudanese number (09 or 01 + 8 digits) or international starting with +', eEmail: 'Enter a valid email', eGuests: n => `Maximum for this choice is ${n}`,
+    eTxn: 'Enter the transaction number (8 to 14 digits)', eOtp: 'Enter the 6-digit code', failUsed: 'This transaction number was already used. Check it and try again.', failOtp: 'Wrong verification code. No payment was made. Try again.',
+    demoPay: 'Demo site: do not transfer any money or enter your real card details.', accNo: 'Account number', accName: 'Account name', accFake: 'Demo account, not real', amount: 'Amount due',
+    txn: 'Transaction number', txnHint: 'For the demo, type any made-up digits.', gate: 'Demo payment gateway', card: 'Test card', otpShow: 'Demo verification code', otp: 'Enter the code',
+    verVisa: 'Checking with the bank…', verTxn: 'Matching the transaction…', payBtn: 'Pay', verifyBtn: 'Verify payment', retry: 'Try again', edit: 'Edit',
+    status: 'Payment status', paid: 'Paid (simulated)', atDesk: 'On arrival', txnNo: 'Transaction no.', when: 'Booked at', copy: 'Copy reference', copied: 'Copied',
+    chk: 'Checking availability…', roomOk: n => `Available (${n} left)`, roomFew: n => `Only ${n} left`, roomNo: 'Not available on these dates. Try other dates.', hallOk: 'The hall is available on this date', hallNo: 'The hall is booked on this date. Choose another date.',
+    pickDates: 'Pick your dates', badDate: 'Invalid or past date. Use numbers like 28/12/2026', next: 'Continue', send: 'Send request', backBtn: 'Back', confirm: 'Confirm booking',
+    payTitle: 'Choose a payment method', payDemo: 'Demo mode: no real charge.',
+    arrival: 'Your booking is held for 24 hours. If you do not arrive by then, it is cancelled automatically.',
+    lock: 'Your booking is held for', lockEnd: 'The temporary hold has expired. Please try again.', ePayPhone: 'Enter the linked phone number',
+    policy: 'By continuing you agree to the', policyLink: 'cancellation policy',
+    sumTitle: 'Booking summary', date: 'Date', nights: 'Nights', night: 'Price per night', day: 'Price per day', total: 'Total', payment: 'Payment', empty: '—', nightsN: n => n === 1 ? '1 night' : `${n} nights`,
+    personsN: n => n === 1 ? '1 guest' : `${n} guests`,
+    okRoom: 'Your booking is received', okHall: 'Your request is received', ref: 'Reference number', hallMsg: 'The hotel will contact you within 24 hours to confirm.', sent: 'Demo version: no confirmation was actually sent. Keep your reference number.', choose: 'Pick from calendar', close: 'Close', adults: 'Adults', children: 'Children', pastDate: 'Past dates are not allowed', failed: 'Something went wrong. Please try again.',
+    home: 'Back to home', cancel: 'Policies'
+  }
+};
+
+/* =====================================================================
+   4) الحالة والدوال المساعدة
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const q = new URLSearchParams(location.search);
+const today = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })();
+/* اللغة: نفس الإعداد المشترك مع بقية الموقع (lang-qh، ونقرأ qh-lang أيضاً لأن صفحة الغرف كانت تكتبه) */
+const safeGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+const isLang = v => v === 'ar' || v === 'en';
+const isoDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v || '') && !isNaN(new Date(v + 'T00:00:00')) ? v : '';
+const S = {
+  lang: isLang(safeGet('qh-lang')) ? safeGet('qh-lang') : 'ar',
+  unit: q.get('unit') === 'hall' ? 'hall' : 'room',
+  id: q.get('type') || q.get('hall') || '',
+  checkIn: isoDate(q.get('checkin')), checkOut: isoDate(q.get('checkout')), date: isoDate(q.get('date')),
+  guests: Number(q.get('guests')) || 1, kids: Math.max(0, Math.floor(Number(q.get('children')) || 0)), layout: Object.hasOwn(LAYOUTS, q.get('layout') || '') ? q.get('layout') : 'theatre',
+  step: 1, pay: 'bankak', txn: '', otp: '', code: '', paidTxn: '', at: null, form: { name: '', phone: '', email: '', notes: '' }, lockEnds: 0, ref: '', timer: null, busy: false
+};
+/* نحفظ ما كتبه الزبون حتى لا يضيع عند تحديث الصفحة */
+const DRAFT = 'qh-booking';
+const saveDraft = () => { try { const { unit, id, checkIn, checkOut, date, guests, kids, layout, pay, form } = S; sessionStorage.setItem(DRAFT, JSON.stringify({ unit, id, checkIn, checkOut, date, guests, kids, layout, pay, form })); } catch { /* ignore */ } };
+if (![...q.keys()].length) { try { const d = JSON.parse(sessionStorage.getItem(DRAFT)); if (d && UNITS[d.unit] && LAYOUTS[d.layout] && PAY[d.pay]) Object.assign(S, d); } catch { /* ignore */ } }
+if (!Object.hasOwn(UNITS[S.unit], S.id)) S.id = Object.keys(UNITS[S.unit])[0];
+if (S.checkIn && S.checkIn < today) S.checkIn = today;
+if (S.date && S.date < today) S.date = '';
+
+const t = (k, ...a) => { const v = TXT[S.lang][k]; return typeof v === 'function' ? v(...a) : v; };
+const L = o => o[S.lang];
+const unitData = () => UNITS[S.unit][S.id];
+const isRoom = () => S.unit === 'room';
+const maxGuests = () => isRoom() ? unitData().max : unitData().cap[S.layout];
+S.guests = Math.max(1, Math.min(S.guests, maxGuests()));
+/* تواريخ بالأرقام فقط: DD/MM/YYYY */
+const toDMY = iso => iso ? iso.split('-').reverse().join('/') : '';
+const onlyDigits = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g, '').slice(0, 8);
+/* يقبل رقم واحد لليوم والشهر: 5 تصبح 05، و 1 ثم نقطة تصبح 01 */
+const fmtTyped = v => {
+  const p = ['', '', '']; let i = 0;
+  for (const c of v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))) {
+    if (/\d/.test(c)) {
+      if (i === 2) { if (p[2].length < 4) p[2] += c; continue; }
+      p[i] += !p[i] && +c > (i ? 1 : 3) ? '0' + c : c;
+      if (p[i].length === 2) i++;
+    } else if (i < 2 && p[i].length === 1 && p[i] !== '0') { p[i] = '0' + p[i]; i++; }
+  }
+  return p.filter(Boolean).join('/');
+};
+const parseDMY = d => {
+  if (d.length !== 8) return '';
+  const dd = +d.slice(0, 2), mo = +d.slice(2, 4), y = +d.slice(4), dt = new Date(y, mo - 1, dd);
+  if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== dd) return '';
+  const iso = `${y}-${String(mo).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+  return iso >= today ? iso : '';
+};
+const money = n => `$${n}`;
+const kidsN = () => Math.max(0, Math.min(S.kids, S.guests - 1));
+const guestsText = () => isRoom() ? `${t('adults')}: ${S.guests - kidsN()}، ${t('children')}: ${kidsN()}`.replace('،', S.lang === 'ar' ? '،' : ',') : t('personsN', S.guests);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nights = () => (isRoom() && S.checkIn && S.checkOut && S.checkOut > S.checkIn) ? Math.round((new Date(S.checkOut) - new Date(S.checkIn)) / 864e5) : 0;
+const total = () => isRoom() ? unitData().price * nights() : unitData().price;
+const fmtDate = iso => iso ? new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(iso + 'T00:00:00')) : t('empty');
+const icon = id => `<svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+/* خطوتان للغرف وللقاعات: (1) الإقامة أو المناسبة  (2) البيانات (+ الدفع للغرف). الخطوة 3 شاشة التأكيد فقط */
+const stepList = () => isRoom() ? [['stay'], ['data'], ['pay'], ['confirm']] : [['event'], ['data'], ['confirm']];
+
+/* =====================================================================
+   5) الرسم
+   ===================================================================== */
+function renderChrome() {
+  document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = `${t(isRoom() ? 'title' : 'titleHall')} | Queen`;
+  $('#pageTitle').textContent = t(isRoom() ? 'title' : 'titleHall');
+  $('#pageLead').textContent = t('lead'); $('#demoNote').textContent = t('demo');
+  const list = stepList(), idx = S.step >= 3 ? list.length : (S.step === 2 ? (isRoom() && S.paying ? 2 : 1) : 0);
+  $('#steps').innerHTML = list.map(([k], i) => {
+    const cls = i < idx ? 'done' : i === idx ? 'cur' : '';
+    return `<li class="${cls}" ${i === idx ? 'aria-current="step"' : ''}><span class="dot">${i < idx ? icon('check') : i + 1}</span>${t('s_' + k)}</li>`;
+  }).join('');
+}
+
+function summaryHTML(withTitle = true) {
+  const edit = S.step === 2 ? `<button type="button" class="editbtn" data-edit>${t('edit')}</button>` : '';
+  const u = unitData(), n = nights();
+  const rows = [[t('unit'), L(u)]];
+  if (isRoom()) { rows.push([t('checkin'), fmtDate(S.checkIn)], [t('checkout'), fmtDate(S.checkOut)], [t('nights'), n ? t('nightsN', n) : t('empty')], [t('guests'), guestsText()], [t('night'), money(u.price)]); }
+  else { rows.push([t('date'), fmtDate(S.date)], [t('guests'), guestsText()], [t('layout'), L(LAYOUTS[S.layout])], [t('day'), money(u.price)]); }
+  if (S.step >= 2 && isRoom()) rows.push([t('payment'), L(PAY[S.pay])]);
+  return (withTitle ? `<h2>${t('sumTitle')}</h2>` : '') + edit + `<dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}
+    <div class="tot"><dt>${t('total')}</dt><dd>${(isRoom() && !n) ? '—' : money(total())}</dd></div></dl>`;
+}
+/* شريط السعر الثابت أسفل شاشة الجوال: الإجمالي دائماً ظاهر + زر الخطوة التالية */
+const payLabel = () => S.pay === 'pay_on_arrival' ? t('confirm') : S.pay === 'visa' ? t('payBtn') : t('verifyBtn');
+function renderBar() {
+  const bar = $('#priceBar'); if (!bar) return;
+  if (S.step >= 3) { bar.hidden = true; return; }
+  const n = nights(), u = unitData();
+  $('#pbAmt').textContent = (isRoom() && !n) ? '—' : money(total());
+  $('#pbSub').textContent = isRoom() ? (n ? `${t('total')} · ${t('nightsN', n)} × ${money(u.price)}` : `${t('total')} · ${t('pickDates')}`) : `${t('total')} · ${t('day')}`;
+  $('#pbBtn').textContent = (S.step === 1 || (isRoom() && !S.paying)) ? t('next') : (isRoom() ? payLabel() : t('send'));
+  bar.hidden = false;
+}
+const renderSummary = () => { $('#summary').innerHTML = summaryHTML(); const s = $('#inlineSum'); if (s) s.innerHTML = summaryHTML(false); renderBar(); };
+
+/* ---- الخطوة 1: الإقامة (أو المناسبة للقاعات) ---- */
+function stepStay() {
+  const opts = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${L(v)}</option>`).join('');
+  const max = maxGuests();
+  const stepper = (k, v, up, down) => `<div class="f"><label>${t(k)}</label><div class="num"><button type="button" data-step="${k}:-1" aria-label="${t(k)} -" ${down ? '' : 'disabled'}>−</button><b>${v}</b><button type="button" data-step="${k}:1" aria-label="${t(k)} +" ${up ? '' : 'disabled'}>+</button></div></div>`;
+  const kids = kidsN(), adults = S.guests - kids, room = S.guests < unitData().max;
+  const guestField = isRoom()
+    ? `<div class="full gbox"><div class="gcap">${t('guests')}</div><div class="gcols">` + stepper('adults', adults, true, adults > 1) + stepper('children', kids, true, kids > 0) + `</div></div><span class="msg-err full" id="e-guests"></span>`
+    : `<div class="f"><label for="guests">${t('guests')}</label><input id="guests" type="number" min="1" max="${max}" value="${Math.min(S.guests, max)}" inputmode="numeric"><span class="msg-err" id="e-guests"></span></div>`;
+  const dates = isRoom()
+    ? `<div class="f"><label for="checkIn">${t('checkin')}</label><input type="text" id="checkIn" data-cal="checkIn" readonly dir="ltr" placeholder="${S.lang === 'ar' ? 'اختر التاريخ' : 'Select date'}" value="${toDMY(S.checkIn)}"><span class="msg-err" id="e-checkIn"></span></div>
+       <div class="f"><label for="checkOut">${t('checkout')}</label><input type="text" id="checkOut" data-cal="checkOut" readonly dir="ltr" placeholder="${S.lang === 'ar' ? 'اختر التاريخ' : 'Select date'}" value="${toDMY(S.checkOut)}"><span class="msg-err" id="e-checkOut"></span></div>`
+    : `<div class="f"><label for="eventDate">${t('eventDate')}</label><input type="text" id="eventDate" data-cal="eventDate" readonly dir="ltr" placeholder="${S.lang === 'ar' ? 'اختر التاريخ' : 'Select date'}" value="${toDMY(S.date)}"><span class="msg-err" id="e-eventDate"></span></div>
+       <div class="f"><label for="layout">${t('layout')}</label><select id="layout">${opts(LAYOUTS, S.layout)}</select></div>`;
+  $('#stage').innerHTML = `
+    <h2>${t(isRoom() ? 'h_stay' : 'h_event')}</h2>
+    <div class="alert" id="dateMsg" role="alert" hidden></div>
+    <form id="stayForm" novalidate>
+      <div class="grid2">
+        <div class="f full"><label>${t('unit')}</label>${['room','hall'].map(u=>`<div class="ucap">${t(u+'s')}</div><div class="units">${Object.entries(UNITS[u]).map(([k,v])=>{const on=u===S.unit&&k===S.id;return `<button type="button" class="ucard${on?' on':''}" aria-pressed="${on}" data-unit="${u}:${k}">${PHOTOS[k]?`<img src="${PHOTOS[k]}" alt="" onerror="this.outerHTML='<span class=ph>⛵</span>'">`:'<span class="ph">⛵</span>'}<b>${L(v)}</b><em>${money(v.price)}</em></button>`}).join('')}</div>`).join('')}</div>
+        ${dates}
+        ${guestField}
+      </div>
+      <p class="avail" id="avail" aria-live="polite"></p>
+      <div class="actions"><button class="btn" type="submit">${t('next')}</button></div>
+    </form>`;
+  refreshAvail();
+}
+
+/* التحقق من التوفر وتحديث الرسالة */
+let availToken = 0;
+async function checkAvail() {
+  if (isRoom()) {
+    const n = nights(); if (!n) return { kind: 'idle' };
+    const r = await BookingAPI.roomFree(S.id, S.checkIn, n);
+    if (r.free === 0) return { kind: 'no', text: t('roomNo') };
+    return r.free <= Math.max(1, Math.ceil(r.total * .25)) ? { kind: 'few', text: t('roomFew', r.free), ok: true } : { kind: 'ok', text: t('roomOk', r.free), ok: true };
+  }
+  if (!S.date) return { kind: 'idle' };
+  return (await BookingAPI.hallBooked(S.id, S.date)) ? { kind: 'no', text: t('hallNo') } : { kind: 'ok', text: t('hallOk'), ok: true };
+}
+async function refreshAvail() {
+  const el = $('#avail'); if (!el) return; const tok = ++availToken;
+  el.className = 'avail'; el.textContent = '';
+  el.textContent = (isRoom() ? nights() : S.date) ? t('chk') : '';
+  let r;
+  try { r = await checkAvail(); } catch (err) { console.error(err); r = { kind: 'no', text: t('failed') }; }
+  if (tok !== availToken || !$('#avail')) return;
+  el.className = `avail ${r.kind}`; el.textContent = r.text || '';
+}
+
+/* ---- الخطوة 2: البيانات (+ الدفع للغرف) ---- */
+const mm = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function stepDetails() {
+  const f = S.form, room = isRoom();
+  const left0 = Math.max(0, Math.round((S.lockEnds - Date.now()) / 1000));
+  $('#stage').innerHTML = `
+    <h2>${t(room ? 'h_pay' : 'h_data')}</h2>
+    ${room ? `<p class="lock">${icon('clock')}<span>${t('lock')} <b id="lockT">${mm(left0)}</b></span></p>` : ''}
+    <div class="inline-sum mini" id="inlineSum"></div>
+    <div class="alert" id="dateMsg" role="alert" hidden></div>
+    <form id="detailsForm" novalidate>
+      <div class="grid2">
+        <div class="f full" data-f="name"><label for="name">${t('name')}</label><input id="name" autocomplete="name" value="${esc(f.name)}"><span class="msg-err"></span></div>
+        <div class="f" data-f="phone"><label for="phone">${t('phone')}</label><input id="phone" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" placeholder="+249 ..." value="${esc(f.phone)}"><span class="msg-err"></span></div>
+        <div class="f" data-f="email"><label for="email">${t('email')}</label><input id="email" type="email" dir="ltr" autocomplete="email" value="${esc(f.email)}"><span class="msg-err"></span></div>
+        <div class="f full"><label for="notes">${t('notes')} <small>${t('optional')}</small></label><textarea id="notes">${esc(f.notes)}</textarea></div>
+      </div>
+      ${room ? `<fieldset class="pay"><legend>${t('payTitle')}</legend>
+        ${Object.entries(PAY).map(([k, v]) => `<label>${icon(v.icon)}<input type="radio" name="pay" value="${k}" ${k === S.pay ? 'checked' : ''}><b>${L(v)}</b><small>${v.ds[S.lang]}</small></label>`).join('')}
+      </fieldset>
+      <div id="payExtra"></div>` : ''}
+      
+      <div class="actions"><button class="btn ghost" type="button" id="backBtn">${t('backBtn')}</button><button class="btn" type="submit" id="confirmBtn">${room ? payLabel() : t('send')}</button></div>
+    </form>`;
+  if (room) {
+    renderPayExtra();
+    $('#detailsForm .grid2').hidden = S.paying;
+    $('#detailsForm .pay').hidden = !S.paying; $('#payExtra').hidden = !S.paying;
+    if (!S.paying) $('#confirmBtn').textContent = t('next');
+    $('#stage h2').textContent = t(S.paying ? 'payTitle' : 'h_data');
+    if (S.paying) $('#detailsForm .pay legend').hidden = true;
+  }
+  startLock();
+}
+function startLock() {
+  clearInterval(S.timer);
+  if (isRoom()) S.timer = setInterval(() => {
+    const left = Math.round((S.lockEnds - Date.now()) / 1000), el = $('#lockT');
+    if (left <= 0) { clearInterval(S.timer); go(1, t('lockEnd')); } else if (el) el.textContent = mm(left);
+  }, 1000);
+}
+function renderPayExtra() {
+  const box = $('#payExtra'); if (!box) return;
+  const warn = `<p class="warn">${t('demoPay')}</p>`;
+  const row = (k, v) => `<div><dt>${k}</dt><dd><bdi>${v}</bdi></dd></div>`;
+  if (S.pay === 'pay_on_arrival') box.innerHTML = `<p class="note">${t('arrival')}</p>`;
+  else if (S.pay === 'visa') {
+    S.code = String(Math.floor(100000 + Math.random() * 900000)); S.otp = '';
+    box.innerHTML = `${warn}<div class="gate"><h3>${t('gate')}</h3><dl>${row(t('card'), 'DEMO-CARD-XXXX')}${row(t('amount'), money(total()))}${row(t('otpShow'), `<strong id="otpCode">${S.code}</strong>`)}</dl>
+      <div class="f" data-f="otp"><label for="otp">${t('otp')}</label><input id="otp" inputmode="numeric" dir="ltr" maxlength="6" autocomplete="off"><span class="msg-err"></span></div></div>`;
+  } else box.innerHTML = `${warn}<div class="gate"><h3>${L(PAY[S.pay])}</h3><dl>${row(t('accNo'), 'DEMO-XXXX-XXXX')}${row(t('accName'), t('accFake'))}${row(t('amount'), money(total()))}</dl>
+      <div class="f" data-f="txn"><label for="txn">${t('txn')}</label><input id="txn" inputmode="numeric" dir="ltr" maxlength="14" autocomplete="off" value="${esc(S.txn)}"><span class="msg-err"></span></div><p class="policy">${t('txnHint')}</p></div>`;
+}
+const usedTxns = () => { try { return JSON.parse(safeGet('qh-txns')) || []; } catch { return []; } };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+/* محاكاة التحقق: في الموقع الحقيقي يأتي الرد من البنك أو بوابة الدفع إلى الخادم */
+async function verifyPayment() {
+  $('#stage').classList.add('busy');
+  const v = document.createElement('div');
+  v.className = 'verify'; v.setAttribute('role', 'status');
+  v.innerHTML = `<span class="spin"></span><b>${t(S.pay === 'visa' ? 'verVisa' : 'verTxn')}</b>`;
+  $('#stage').appendChild(v); $('#priceBar').hidden = true;
+  v.scrollIntoView({ block: 'center' });
+  await wait(2200);
+  v.remove(); $('#stage').classList.remove('busy'); renderBar();
+  if (S.pay === 'visa') return S.otp === S.code ? '' : t('failOtp');
+  return usedTxns().includes(S.txn) ? t('failUsed') : '';
+}
+
+/* ---- التأكيد (شاشة النهاية) ---- */
+function stepDone() {
+  clearInterval(S.timer);
+  const rows = [[t('name'), S.form.name.trim()], [t('unit'), L(unitData())], [t('date'), isRoom() ? `${fmtDate(S.checkIn)} ${S.lang === 'ar' ? '←' : '→'} ${fmtDate(S.checkOut)}` : fmtDate(S.date)], [t('guests'), guestsText()], [t('total'), (isRoom() && !nights()) ? '—' : money(total())]];
+  if (isRoom()) rows.push([t('payment'), L(PAY[S.pay])], [t('status'), S.pay === 'pay_on_arrival' ? t('atDesk') : t('paid')]);
+  if (S.paidTxn) rows.push([t('txnNo'), S.paidTxn]);
+  rows.push([t('when'), new Intl.DateTimeFormat(S.lang === 'ar' ? 'ar-u-nu-latn' : 'en-GB', { dateStyle: 'medium', timeStyle: 'short' }).format(S.at)]);
+  $('#stage').innerHTML = `<div class="done">
+    <div class="tick">${icon('check')}</div>
+    <h2 id="doneTitle" tabindex="-1">${t(isRoom() ? 'okRoom' : 'okHall')}</h2>
+    <p>${t('ref')}</p><div class="ref">${S.ref}</div>
+    <div><button type="button" class="editbtn" id="copyRef">${t('copy')}</button></div>
+    ${isRoom() && S.pay === 'pay_on_arrival' ? `<p class="note">${t('arrival')}</p>` : ''}
+    ${!isRoom() ? `<p class="note">${t('hallMsg')}</p>` : ''}
+    <div class="sum-in"><dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>
+    <p class="policy">${t('sent')}</p>
+    <div class="actions center"><a class="btn" href="index.html">${t('home')}</a></div></div>`;
+  $('#doneTitle').focus({ preventScroll: true });
+}
+
+/* =====================================================================
+   6) التنقل بين الخطوات + التحقق
+   ===================================================================== */
+function renderStage() { if (S.step === 1) stepStay(); else if (S.step === 2) stepDetails(); else stepDone(); renderSummary(); }
+function go(step, alertText) {
+  if (step === 1) { S.paying = false; releaseLock(); }
+  S.step = step; renderChrome();
+  $('#summary').hidden = step >= 3;
+  renderStage();
+  if (step === 1 && alertText) showAlert(alertText);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+/* تحرير القفل عند الرجوع للخطوة الأولى */
+function releaseLock() {
+  if (!S.lockRef) return;
+  BookingAPI.release(S).then(() => { if (S.step === 1) refreshAvail(); });
+}
+/* أخطاء الخادم */
+function onBookingError(err) {
+  console.error(err);
+  const code = err && err.code;
+  if (code === 'unavailable') go(1, t(isRoom() ? 'roomNo' : 'hallNo'));
+  else if (code === 'expired' || code === 'not_found') { S.lockRef = ''; go(1, t('lockEnd')); }
+  else { showAlert(t('failed')); if (S.step === 2) startLock(); }
+}
+function showAlert(text) { const a = $('#dateMsg'); if (!a) return; a.textContent = text; a.hidden = false; a.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+function setErr(key, text) {
+  const f = $(`[data-f="${key}"]`); if (!f) return;
+  f.classList.toggle('bad', !!text); $('.msg-err', f).textContent = text || '';
+}
+
+async function validateStay() {
+  $('#dateMsg').hidden = true;
+  let dateErr = '';
+  if (isRoom()) {
+    if (!S.checkIn || !S.checkOut) dateErr = t('needDates');
+    else if (S.checkOut <= S.checkIn) dateErr = t('badRange');
+  } else if (!S.date) dateErr = t('needDate');
+  if (!dateErr && (isRoom() ? S.checkIn : S.date) < today) dateErr = t('pastDate');
+  const max = maxGuests();
+  const gErr = S.guests > max || S.guests < 1;
+  $('#e-guests').textContent = gErr ? t('eGuests', max) : '';
+  if (dateErr) { showAlert(dateErr); return false; }
+  if (gErr) { $('#guests').focus(); return false; }
+  const r = await checkAvail();                          // التحقق من التوفر قبل المتابعة
+  if (!r.ok) { await refreshAvail(); showAlert(r.text || (isRoom() ? t('roomNo') : t('hallNo'))); return false; }
+  return true;
+}
+const westDigits = v => v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function validName(v) {
+  const words = v.trim().split(/\s+/);
+  if (!words.every(w => /^[\p{L}\p{M}'’-]+$/u.test(w) && w.replace(/[^\p{L}]/gu, '').length >= 2)) return false;
+  /* «عبد الله» و«أبو بكر» و«نور الدين» تُحسب اسماً واحداً */
+  const before = /^(عبد|أبو|ابو|أبا|ابا|أم|ود|abd|abdel|abdul|abu|um)$/i, after = /^(الدين|الله|allah)$/i;
+  let n = 0;
+  words.forEach((w, i) => { if (i && (before.test(words[i - 1]) || after.test(w))) return; n++; });
+  return n >= 2 && n <= 4;
+}
+function validPhone(v) {
+  const p = westDigits(v).replace(/[\s\-().]/g, '').replace(/^00/, '+');
+  if (p.startsWith('+249')) return /^\+249[19]\d{8}$/.test(p);
+  if (p.startsWith('+')) return /^\+[1-9]\d{7,14}$/.test(p);
+  return /^0[19]\d{8}$/.test(p);
+}
+function validateDetails() {
+  const f = S.form, paying = isRoom() && S.paying;
+  const bad = {
+    name: validName(f.name) ? '' : t('eName'),
+    phone: validPhone(f.phone) ? '' : t('ePhone'),
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim()) ? '' : t('eEmail'),
+    txn: paying && (S.pay === 'bankak' || S.pay === 'fawry') && !/^\d{8,14}$/.test(S.txn) ? t('eTxn') : '',
+    otp: paying && S.pay === 'visa' && !/^\d{6}$/.test(S.otp) ? t('eOtp') : ''
+  };
+  Object.entries(bad).forEach(([k, v]) => setErr(k, v));
+  const firstBad = ['name', 'phone', 'email', 'txn', 'otp'].find(k => bad[k]);
+  if (firstBad) { $('#' + firstBad).focus(); return false; }
+  return true;
+}
+
+/* =====================================================================
+   7) الأحداث
+   ===================================================================== */
+const stage = $('#stage');
+stage.addEventListener('click', e => {
+  const c = e.target.closest('[data-unit]'); if (!c) return;
+  [S.unit, S.id] = c.dataset.unit.split(':');
+  S.guests = Math.max(1, Math.min(S.guests, maxGuests())); renderChrome(); stepStay(); renderSummary();
+  $(`[data-unit="${S.unit}:${S.id}"]`).focus({ preventScroll: true });
+});
+stage.addEventListener('input', e => {
+  const id = e.target.id;
+  if (id in S.form) S.form[id] = e.target.value;
+  if (id === 'txn' || id === 'otp') { e.target.value = westDigits(e.target.value).replace(/\D/g, ''); S[id] = e.target.value; }
+  if (id === 'guests') { S.guests = Number(e.target.value) || 1; renderSummary(); }
+  if (id === 'layout') { S.layout = e.target.value; const g = $('#guests'); if (g) g.max = maxGuests(); renderSummary(); }
+  if (id === 'checkIn' || id === 'checkOut' || id === 'eventDate') {
+    e.target.value = fmtTyped(e.target.value); const d = onlyDigits(e.target.value);
+    const iso = parseDMY(d), bad = d.length === 8 && !iso;
+    e.target.closest('.f').classList.toggle('bad', bad);
+    $('#e-' + id).textContent = bad ? t('badDate') : '';
+    if (id === 'checkIn') { S.checkIn = iso; if (iso && (!S.checkOut || S.checkOut <= iso)) { S.checkOut = BookingAPI.addDays(iso, 1); $('#checkOut').value = toDMY(S.checkOut); } }
+    if (id === 'checkOut') S.checkOut = iso;
+    if (id === 'eventDate') S.date = iso;
+    renderSummary(); refreshAvail();
+  }
+});
+stage.addEventListener('change', e => {
+  if (e.target.id === 'unitSel') {
+    const [u, id] = e.target.value.split(':'); S.unit = u; S.id = id;
+    S.guests = Math.max(1, Math.min(S.guests, maxGuests())); renderChrome(); stepStay(); renderSummary();
+  }
+  if (e.target.name === 'pay') { S.pay = e.target.value; $('#dateMsg').hidden = true; renderPayExtra(); renderSummary(); $('#confirmBtn').textContent = payLabel(); }
+  saveDraft();
+});
+stage.addEventListener('input', saveDraft);
+stage.addEventListener('click', e => { saveDraft(); });
+stage.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (S.busy) return;
+  S.busy = true;
+  stage.classList.add('busy');
+  try {
+    if (S.step === 1) {
+      if (!(await validateStay())) return;
+      if (isRoom()) S.lockEnds = (await BookingAPI.lock(S)).lock_expires_at;   // القفل المؤقت يبدأ عند الدخول للخطوة 2
+      go(2);
+    } else if (S.step === 2) {
+      if (!validateDetails()) return;
+      $('#dateMsg').hidden = true;
+      if (isRoom() && !S.paying) { S.paying = true; renderChrome(); renderStage(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      S.paidTxn = '';
+      if (isRoom() && S.pay !== 'pay_on_arrival') {
+        clearInterval(S.timer);
+        const fail = await verifyPayment();
+        stage.classList.add('busy');
+        if (fail) {
+          if (S.pay === 'visa') renderPayExtra();
+          showAlert(fail); $('#confirmBtn').textContent = $('#pbBtn').textContent = t('retry'); startLock(); return;
+        }
+        S.paidTxn = S.pay === 'visa' ? `VS-${Date.now().toString().slice(-10)}` : S.txn;
+        if (S.pay !== 'visa') safeSet('qh-txns', JSON.stringify([...usedTxns(), S.txn]));
+      }
+      S.form.phone = westDigits(S.form.phone);   // الخادم يقبل الأرقام الإنجليزية فقط
+      S.ref = (await BookingAPI.submit(S)).reference_code;
+      S.lockRef = '';
+      S.at = new Date(); try { sessionStorage.removeItem(DRAFT); } catch { /* ignore */ }
+      go(3);
+    }
+  } catch (err) {
+    onBookingError(err);
+  } finally { S.busy = false; stage.classList.remove('busy'); }
+});
+stage.addEventListener('click', e => { if (e.target.id === 'backBtn') { if (S.step === 2 && S.paying) { S.paying = false; renderChrome(); renderStage(); } else { clearInterval(S.timer); go(1); } } });
+/* زر شريط السعر يشغّل نفس زر الخطوة الحالية */
+$('#pbBtn').addEventListener('click', () => { const f = $('#stage form'); if (f) f.requestSubmit(); });
+/* اللغة: زر الهيدر الموحد (main.js) */
+document.addEventListener('qh:lang', e => { S.lang = e.detail.lang; renderChrome(); renderStage(); renderExtra(); });
+/* تعديل ونسخ */
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-edit]')) { clearInterval(S.timer); go(1); return; }
+  const c = e.target.closest('#copyRef');
+  if (c && navigator.clipboard) navigator.clipboard.writeText(S.ref).then(() => { c.textContent = t('copied'); }).catch(() => {});
+});
+
+/* ---- التقويم ---- */
+const cal = $('#cal');
+let calFor = '', calMonth;
+const toISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const calMin = () => calFor === 'checkOut' ? BookingAPI.addDays(S.checkIn || today, 1) : today;
+const calVal = () => ({ checkIn: S.checkIn, checkOut: S.checkOut, eventDate: S.date })[calFor];
+function drawCal() {
+  const y = calMonth.getFullYear(), m = calMonth.getMonth(), min = calMin(), ar = S.lang === 'ar';
+  const loc = ar ? 'ar-u-nu-latn' : 'en-GB';
+  const skip = (new Date(y, m, 1).getDay() + 1) % 7;   // الأسبوع يبدأ السبت
+  const week = Array.from({ length: 7 }, (_, i) => `<small>${new Intl.DateTimeFormat(loc, { weekday: ar ? 'narrow' : 'short' }).format(new Date(2026, 0, 3 + i))}</small>`).join('');
+  const days = Array.from({ length: new Date(y, m + 1, 0).getDate() }, (_, i) => {
+    const iso = toISO(new Date(y, m, i + 1));
+    return `<button type="button" data-day="${iso}" ${iso < min ? 'disabled' : ''} class="${iso === calVal() ? 'on' : ''} ${iso === today ? 'today' : ''}">${i + 1}</button>`;
+  }).join('');
+  cal.innerHTML = `<div class="cal-h"><button type="button" data-m="-1" aria-label="previous" ${toISO(calMonth).slice(0, 7) <= min.slice(0, 7) ? 'disabled' : ''}>${ar ? '›' : '‹'}</button>
+    <b>${new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(calMonth)}</b>
+    <button type="button" data-m="1" aria-label="next">${ar ? '‹' : '›'}</button></div>
+    <div class="cal-g">${week}${'<span></span>'.repeat(skip)}${days}</div>
+    <button type="button" class="btn ghost x" data-x>${t('close')}</button>`;
+}
+stage.addEventListener('click', e => {
+  const b = e.target.closest('[data-cal]'); if (!b) return;
+  calFor = b.dataset.cal;
+  const d = new Date((calVal() || calMin()) + 'T00:00:00');
+  calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+  drawCal(); cal.showModal();
+});
+cal.addEventListener('click', e => {
+  if (e.target === cal || e.target.closest('[data-x]')) return cal.close();
+  const { m, day } = e.target.dataset;
+  if (m) { calMonth.setMonth(calMonth.getMonth() + Number(m)); drawCal(); return; }
+  if (!day) return;
+  cal.close();
+  const input = $('#' + calFor);
+  input.value = toDMY(day);
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+});
+
+stage.addEventListener('keydown', e => { if (e.target.dataset.cal && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.target.click(); } });
+
+/* ---- مميزات وأسئلة ---- */
+const EXTRA = {
+  ar: { why: 'لماذا تحجز معنا', faq: 'قبل أن تحجز',
+    perks: [['حجز سهل', 'اختر التاريخ ثم أدخل بياناتك.'], ['دفع مرن', 'فيزا أو بنكك أو فوري أو عند الوصول.'], ['حجز مؤقت', `نحفظ لك الغرفة ${LOCK_MINUTES} دقيقة أثناء إكمال البيانات.`]],
+    qa: [['هل يمكن الدفع عند الوصول؟', 'نعم للغرف، ويُحفظ الحجز 24 ساعة.'], ['كيف أحجز قاعة؟', 'أرسل الطلب وسيتواصل معك الفندق خلال 24 ساعة.'], ['ما سياسة الإلغاء؟', 'تجدها في صفحة السياسات.']] },
+  en: { why: 'Why book with us', faq: 'Before you book',
+    perks: [['Easy booking', 'Pick your date, then add your details.'], ['Flexible payment', 'Visa, Bankak, Fawry or pay on arrival.'], ['Temporary hold', `Your room is held for ${LOCK_MINUTES} minutes while you finish.`]],
+    qa: [['Can I pay on arrival?', 'Yes, for rooms. The booking is held for 24 hours.'], ['How do I book a hall?', 'Send a request and the hotel will contact you within 24 hours.'], ['What is the cancellation policy?', 'See the Policies page.']] }
+};
+function renderExtra() {
+  const x = EXTRA[S.lang];
+  $('#extra').innerHTML = `<h2>${x.why}</h2><div class="trio">${x.perks.map(([a, b]) => `<div class="card"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+    <h2>${x.faq}</h2>${x.qa.map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join('')}`;
+}
+renderExtra();
+
+/* ---- كبار وأطفال ---- */
+stage.addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const [k, d] = b.dataset.step.split(':');
+  if (Number(d) > 0 && S.guests >= unitData().max) { $('#e-guests').textContent = t('eGuests', unitData().max); return; }
+  S.kids = kidsN() + (k === 'children' ? Number(d) : 0);
+  S.guests += Number(d);
+  stepStay(); renderSummary(); saveDraft();
+  const again = $(`[data-step="${b.dataset.step}"]`); if (!again.disabled) again.focus({ preventScroll: true });
+});
+
+/* ---- تشغيل ---- */
+renderChrome(); renderStage();
+
+})();
+</script>
+</body>
+</html>
