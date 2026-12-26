@@ -29,10 +29,10 @@
    ولو تُرك فارغاً تعمل الصفحة بوضع تجريبي (بيانات وهمية) كما كانت.
    ============================================================================= */
 
-const QUEEN_API_URL = '';   // مثال: 'https://script.google.com/macros/s/AKfy.../exec'
+const QUEEN_API_URL = 'https://script.google.com/macros/s/AKfycbz8AOTQqpH0_Sh-1mEqAe0lu8yyYy1860wbCTPq7DgtNOrSseCeYGSKoAJ2Q8P3dxkO/exec'
 
 const BookingAPI = (() => {
-  const TIMEOUT_MS = 15000;
+  const TIMEOUT_MS = 60000;
   const demo = !QUEEN_API_URL;
 
   const addDays = (iso, n) => {
@@ -67,7 +67,10 @@ const BookingAPI = (() => {
       clearTimeout(timer);
     }
   }
-  const get = params => request(QUEEN_API_URL + '?' + new URLSearchParams(params));
+  const get = params => {
+    const url = QUEEN_API_URL + '?' + new URLSearchParams(params);
+    return request(url).catch(e => { if (e.code !== 'network') throw e; return request(url); });
+  };
   /* لا نضع Content-Type: نترك text/plain الافتراضي حتى لا يطلب المتصفح preflight (غير مدعوم في Apps Script) */
   const post = body => request(QUEEN_API_URL, { method: 'POST', body: JSON.stringify(body) });
 
