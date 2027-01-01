@@ -9,7 +9,7 @@
     var CONTACT = {
         phoneIntl: '+249310000000',          // بصيغة دولية بدون مسافات
         phoneDisplay: '+249 31 000 0000',    // الشكل الظاهر للمستخدم
-        email: 'info@queenhotel.example',
+        email: 'hotelqueen31@gmail.com',
         whatsapp: '249310000000',            // رقم واتساب بالصيغة الدولية بدون + أو مسافات
         whatsappText: 'السلام عليكم، أرغب في الاستفسار عن الحجز في فندق Queen.',
         facebook: 'QueenHotelPortSudan',     // اسم الصفحة (facebook.com/اسم-الصفحة)
